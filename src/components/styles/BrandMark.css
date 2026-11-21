@@ -1,0 +1,63 @@
+.brand-lockup {
+  display: inline-flex;
+  min-width: 0;
+  align-items: center;
+  gap: 9px;
+  color: inherit;
+}
+
+.brand-mark {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  place-items: center;
+  color: var(--accentColor);
+}
+
+.brand-mark svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.brand-lockup-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.brand-name {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+}
+
+.brand-tagline {
+  font-size: 8px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  opacity: 0.68;
+}
+
+@media screen and (max-width: 500px) {
+  .brand-mark {
+    width: 30px;
+    height: 30px;
+    flex-basis: 30px;
+  }
+
+  .brand-lockup {
+    gap: 7px;
+  }
+
+  .brand-name {
+    font-size: 9px;
+  }
+
+  .brand-tagline {
+    font-size: 7px;
+  }
+}

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <rect width="256" height="256" rx="60" fill="#1e182e"/>
+  <circle cx="128" cy="128" r="100" fill="#120c1d" stroke="#e25a1c" stroke-width="4"/>
+  <path d="M112 55c5 20-5 35-15 50-8 12-15 25-12 40 4 18 18 30 35 32 15 2 30-5 38-18 8-12 10-28 6-42-2-7-5-15-4-22 1-7 7-12 12-17 10 18 18 38 15 60-3 24-20 44-42 50-24 7-52-3-65-24-12-20-10-48 2-68 8-14 20-28 30-43z" fill="#e25a1c"/>
+  <text x="128" y="210" fill="#ffffff" font-family="system-ui, sans-serif" font-size="28" font-weight="700" text-anchor="middle">SPARK</text>
+</svg>

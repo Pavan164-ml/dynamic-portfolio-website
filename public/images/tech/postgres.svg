@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <rect width="256" height="256" rx="60" fill="#1e182e"/>
+  <circle cx="128" cy="128" r="100" fill="#120c1d" stroke="#336791" stroke-width="4"/>
+  <g transform="translate(68, 50) scale(0.48)">
+    <path d="M125 10c-55 0-100 40-100 90 0 35 22 65 55 80v45l35-25c3 0 7 0 10 0 55 0 100-40 100-90s-45-100-100-100zm-20 65c10 0 18 8 18 18s-8 18-18 18-18-8-18-18 8-18 18-18zm55 60c-15 0-25-8-30-15l15-15c3 5 8 8 15 8 8 0 15-5 15-12 0-8-8-10-18-12-15-3-32-8-32-28 0-15 12-28 32-28 15 0 25 8 28 12l-12 15c-3-3-8-5-16-5-8 0-12 3-12 8 0 8 8 10 18 12 18 3 32 8 32 28 0 18-15 29-37 29z" fill="#336791"/>
+  </g>
+  <text x="128" y="210" fill="#ffffff" font-family="system-ui, sans-serif" font-size="22" font-weight="700" text-anchor="middle">POSTGRESQL</text>
+</svg>
