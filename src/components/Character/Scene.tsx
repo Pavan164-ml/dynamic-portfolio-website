@@ -21,6 +21,9 @@ const Scene = () => {
 
   const [character, setChar] = useState<THREE.Object3D | null>(null);
   useEffect(() => {
+    let isMounted = true;
+    let rafId: number;
+    let loadPromise: Promise<any> | null = null;
     if (canvasDiv.current) {
       let rect = canvasDiv.current.getBoundingClientRect();
       let container = { width: rect.width, height: rect.height };
@@ -53,7 +56,8 @@ const Scene = () => {
       let progress = setProgress((value) => setLoading(value));
       const { loadCharacter } = setCharacter(renderer, scene, camera);
 
-      loadCharacter().then((gltf) => {
+      loadPromise = loadCharacter().then((gltf) => {
+        if (!isMounted) return;
         if (gltf) {
           const animations = setAnimations(gltf);
           hoverDivRef.current && animations.hover(gltf, hoverDivRef.current);
@@ -61,9 +65,19 @@ const Scene = () => {
           let character = gltf.scene;
           setChar(character);
           scene.add(character);
-          headBone = character.getObjectByName("spine006") || null;
+          headBone =
+            character.getObjectByName("Head") ||
+            character.getObjectByName("spine006") ||
+            null;
           screenLight = character.getObjectByName("screenlight") || null;
+          const spine =
+            character.getObjectByName("Spine") ||
+            character.getObjectByName("Hips");
+          if (spine) {
+            spine.userData.initialY = spine.position.y;
+          }
           progress.loaded().then(() => {
+            if (!isMounted) return;
             setTimeout(() => {
               light.turnOnLights();
               animations.startIntro();
@@ -98,16 +112,15 @@ const Scene = () => {
         });
       };
 
-      document.addEventListener("mousemove", (event) => {
-        onMouseMove(event);
-      });
+      document.addEventListener("mousemove", onMouseMove);
       const landingDiv = document.getElementById("landingDiv");
       if (landingDiv) {
         landingDiv.addEventListener("touchstart", onTouchStart);
         landingDiv.addEventListener("touchend", onTouchEnd);
       }
       const animate = () => {
-        requestAnimationFrame(animate);
+        rafId = requestAnimationFrame(animate);
+        const elapsedTime = clock.getElapsedTime();
         if (headBone) {
           handleHeadRotation(
             headBone,
@@ -117,7 +130,16 @@ const Scene = () => {
             interpolation.y,
             THREE.MathUtils.lerp
           );
-          light.setPointLight(screenLight);
+        }
+        light.setPointLight(screenLight);
+        if (character) {
+          const spine =
+            character.getObjectByName("Spine") ||
+            character.getObjectByName("Hips");
+          if (spine && spine.userData.initialY !== undefined) {
+            spine.position.y =
+              spine.userData.initialY + Math.sin(elapsedTime * 2) * 0.003;
+          }
         }
         const delta = clock.getDelta();
         if (mixer) {
@@ -127,8 +149,16 @@ const Scene = () => {
       };
       animate();
       return () => {
+        isMounted = false;
+        if (loadPromise) {
+          // Note: we can't cancel the load promise, but we can ignore its result
+        }
+        cancelAnimationFrame(rafId);
         clearTimeout(debounce);
         scene.clear();
+        if (mixer) {
+          mixer.uncacheRoot(mixer.getRoot());
+        }
         renderer.dispose();
         window.removeEventListener("resize", () =>
           handleResize(renderer, camera, canvasDiv, character!)

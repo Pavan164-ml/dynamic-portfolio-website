@@ -2,55 +2,74 @@ import { useEffect } from "react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import HoverLinks from "./HoverLinks";
 import { gsap } from "gsap";
-import { ScrollSmoother } from "gsap-trial/ScrollSmoother";
+import BrandMark from "./BrandMark";
 import "./styles/Navbar.css";
 
-gsap.registerPlugin(ScrollSmoother, ScrollTrigger);
-export let smoother: ScrollSmoother;
+gsap.registerPlugin(ScrollTrigger);
+export let smoother: any = null;
 
 const Navbar = () => {
   useEffect(() => {
-    smoother = ScrollSmoother.create({
-      wrapper: "#smooth-wrapper",
-      content: "#smooth-content",
-      smooth: 1.7,
-      speed: 1.7,
-      effects: true,
-      autoResize: true,
-      ignoreMobileResize: true,
-    });
+    // ScrollSmoother not available without gsap-trial license
+    // smoother = ScrollSmoother.create({
+    //   wrapper: "#smooth-wrapper",
+    //   content: "#smooth-content",
+    //   smooth: 1.7,
+    //   speed: 1.7,
+    //   effects: true,
+    //   autoResize: true,
+    //   ignoreMobileResize: true,
+    // });
 
-    smoother.scrollTop(0);
-    smoother.paused(true);
+    // smoother.scrollTop(0);
+    // smoother.paused(true);
 
-    let links = document.querySelectorAll(".header ul a");
-    links.forEach((elem) => {
-      let element = elem as HTMLAnchorElement;
-      element.addEventListener("click", (e) => {
-        if (window.innerWidth > 1024) {
-          e.preventDefault();
-          let elem = e.currentTarget as HTMLAnchorElement;
-          let section = elem.getAttribute("data-href");
-          smoother.scrollTo(section, true, "top top");
+    const links = document.querySelectorAll(".header ul a");
+    const handleClick = (e: MouseEvent) => {
+      if (window.innerWidth > 1024) {
+        e.preventDefault();
+        const elem = e.currentTarget as HTMLAnchorElement;
+        const section = elem.getAttribute("data-href");
+        // smoother.scrollTo(section, true, "top top");
+        if (section) {
+          document.querySelector(section)?.scrollIntoView({ behavior: "smooth" });
         }
+      }
+    };
+    const handleResize = () => {
+      // ScrollSmoother.refresh(true);
+      ScrollTrigger.refresh();
+    };
+    links.forEach((elem) => {
+      const element = elem as HTMLAnchorElement;
+      element.addEventListener("click", handleClick);
+    });
+    window.addEventListener("resize", handleResize);
+    return () => {
+      links.forEach((elem) => {
+        const element = elem as HTMLAnchorElement;
+        element.removeEventListener("click", handleClick);
       });
-    });
-    window.addEventListener("resize", () => {
-      ScrollSmoother.refresh(true);
-    });
+      window.removeEventListener("resize", handleResize);
+    };
   }, []);
   return (
     <>
       <div className="header">
-        <a href="/#" className="navbar-title" data-cursor="disable">
-          Logo
+        <a
+          href="/#"
+          className="navbar-title"
+          data-cursor="disable"
+          aria-label="Pavan Kumar home"
+        >
+          <BrandMark />
         </a>
         <a
-          href="mailto:example@mail.com"
+          href="mailto:pavanram2000@gmail.com"
           className="navbar-connect"
           data-cursor="disable"
         >
-          example@mail.com
+          pavanram2000@gmail.com
         </a>
         <ul>
           <li>

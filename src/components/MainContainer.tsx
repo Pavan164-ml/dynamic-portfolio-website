@@ -8,7 +8,8 @@ import Navbar from "./Navbar";
 import SocialIcons from "./SocialIcons";
 import WhatIDo from "./WhatIDo";
 import Work from "./Work";
-import setSplitText from "./utils/splitText";
+import setSplitText, { cleanupSplitText } from "./utils/splitText";
+import { cleanupGsapScroll } from "./utils/GsapScroll";
 
 const TechStack = lazy(() => import("./TechStack"));
 
@@ -26,6 +27,8 @@ const MainContainer = ({ children }: PropsWithChildren) => {
     window.addEventListener("resize", resizeHandler);
     return () => {
       window.removeEventListener("resize", resizeHandler);
+      cleanupSplitText();
+      cleanupGsapScroll();
     };
   }, [isDesktopView]);
 

@@ -1,14 +1,19 @@
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ScrollSmoother } from "gsap-trial/ScrollSmoother";
-import { SplitText } from "gsap-trial/SplitText";
 
 interface ParaElement extends HTMLElement {
   anim?: gsap.core.Animation;
-  split?: SplitText;
 }
 
-gsap.registerPlugin(ScrollTrigger, ScrollSmoother, SplitText);
+gsap.registerPlugin(ScrollTrigger);
+
+let splitTextTriggers: any[] = [];
+
+export function cleanupSplitText() {
+  splitTextTriggers.forEach((trigger) => trigger.kill());
+  splitTextTriggers = [];
+  ScrollTrigger.removeEventListener("refresh", setSplitText);
+}
 
 export default function setSplitText() {
   ScrollTrigger.config({ ignoreMobileResize: true });
@@ -23,17 +28,12 @@ export default function setSplitText() {
     para.classList.add("visible");
     if (para.anim) {
       para.anim.progress(1).kill();
-      para.split?.revert();
     }
 
-    para.split = new SplitText(para, {
-      type: "lines,words",
-      linesClass: "split-line",
-    });
-
+    // Simple fade-in animation instead of SplitText
     para.anim = gsap.fromTo(
-      para.split.words,
-      { autoAlpha: 0, y: 80 },
+      para,
+      { autoAlpha: 0, y: 40 },
       {
         autoAlpha: 1,
         scrollTrigger: {
@@ -44,22 +44,19 @@ export default function setSplitText() {
         duration: 1,
         ease: "power3.out",
         y: 0,
-        stagger: 0.02,
       }
     );
+    if (para.anim.scrollTrigger) {
+      splitTextTriggers.push(para.anim.scrollTrigger);
+    }
   });
   titles.forEach((title: ParaElement) => {
     if (title.anim) {
       title.anim.progress(1).kill();
-      title.split?.revert();
     }
-    title.split = new SplitText(title, {
-      type: "chars,lines",
-      linesClass: "split-line",
-    });
     title.anim = gsap.fromTo(
-      title.split.chars,
-      { autoAlpha: 0, y: 80, rotate: 10 },
+      title,
+      { autoAlpha: 0, y: 40, rotate: 5 },
       {
         autoAlpha: 1,
         scrollTrigger: {
@@ -71,10 +68,12 @@ export default function setSplitText() {
         ease: "power2.inOut",
         y: 0,
         rotate: 0,
-        stagger: 0.03,
       }
     );
+    if (title.anim.scrollTrigger) {
+      splitTextTriggers.push(title.anim.scrollTrigger);
+    }
   });
 
-  ScrollTrigger.addEventListener("refresh", () => setSplitText());
+  ScrollTrigger.addEventListener("refresh", setSplitText);
 }
