@@ -16,13 +16,11 @@ export function initialFX(): gsap.core.Timeline {
 
   // Simple text animations without SplitText
   const landingElements = [
-    ".landing-info h3",
-    ".landing-intro h2",
-    ".landing-intro h1",
-    ".landing-h2-info",
-    ".landing-h2-info-1",
-    ".landing-h2-1",
-    ".landing-h2-2",
+    ".landing-eyebrow",
+    ".landing-name",
+    ".landing-role",
+    ".landing-info-copy",
+    ".landing-actions",
   ];
 
   landingElements.forEach((selector, index) => {
@@ -43,17 +41,18 @@ export function initialFX(): gsap.core.Timeline {
   });
 
   timeline.fromTo(
-    ".landing-info-h2",
-    { opacity: 0, y: 30 },
+    ".landing-visual",
+    { opacity: 0, y: 24, scale: 0.98 },
     {
       opacity: 1,
-      duration: 1.2,
-      ease: "power1.inOut",
       y: 0,
-      delay: 0.8,
+      scale: 1,
+      duration: 1.2,
+      ease: "power3.out",
     },
     "<"
   );
+
   timeline.fromTo(
     [".header", ".icons-section", ".nav-fade"],
     { opacity: 0 },

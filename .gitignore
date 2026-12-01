@@ -25,4 +25,9 @@ dist-ssr
 .npmrc
 
 backup/
+archive/
+.vercel/
 .env
+.env.*
+!.env.example
+*.tsbuildinfo

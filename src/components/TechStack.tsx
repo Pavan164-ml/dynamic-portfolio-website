@@ -1,213 +1,279 @@
-import * as THREE from "three";
-import { useRef, useMemo, useState, useEffect } from "react";
-import { Canvas, useFrame } from "@react-three/fiber";
-import { Environment } from "@react-three/drei";
-import { EffectComposer, N8AO } from "@react-three/postprocessing";
+import { useEffect, useRef, useState } from "react";
+import type { IconType } from "react-icons";
 import {
-  BallCollider,
-  Physics,
-  RigidBody,
-  CylinderCollider,
-  RapierRigidBody,
-} from "@react-three/rapier";
+  SiAnthropic,
+  SiApacheairflow,
+  SiApachespark,
+  SiDatabricks,
+  SiDocker,
+  SiDuckdb,
+  SiFastapi,
+  SiGithubactions,
+  SiGooglegemini,
+  SiLangchain,
+  SiOllama,
+  SiPostgresql,
+  SiPydantic,
+  SiPython,
+} from "react-icons/si";
+import { LuBrainCircuit, LuDatabase, LuSearch } from "react-icons/lu";
+import "./styles/TechStack.css";
 
-const textureLoader = new THREE.TextureLoader();
-const imageUrls = [
-  "/images/react2.webp",
-  "/images/next2.webp",
-  "/images/node2.webp",
-  "/images/express.webp",
-  "/images/mongo.webp",
-  "/images/mysql.webp",
-  "/images/typescript.webp",
-  "/images/javascript.webp",
+type TechItem = {
+  name: string;
+  note: string;
+  color: string;
+  icon?: IconType;
+  image?: string;
+};
+
+const image = (name: string) => `/images/tech/${name}.svg`;
+
+const techGroups: { title: string; items: TechItem[] }[] = [
+  {
+    title: "Data Engineering",
+    items: [
+      { name: "Python", note: "Core language", color: "#ffd43b", icon: SiPython },
+      {
+        name: "Apache Spark",
+        note: "Distributed compute",
+        color: "#e25a1c",
+        icon: SiApachespark,
+      },
+      {
+        name: "PySpark",
+        note: "Spark with Python",
+        color: "#f0aa46",
+        icon: SiApachespark,
+      },
+      {
+        name: "Databricks",
+        note: "Lakehouse platform",
+        color: "#ff5a43",
+        icon: SiDatabricks,
+      },
+      {
+        name: "Delta Lake",
+        note: "Open table format",
+        color: "#00d1c1",
+        image: image("deltalake"),
+      },
+      {
+        name: "Unity Catalog",
+        note: "Governance & discovery",
+        color: "#ff5a43",
+        icon: SiDatabricks,
+      },
+      {
+        name: "Delta Live Tables",
+        note: "Managed pipelines",
+        color: "#ff5a43",
+        icon: SiDatabricks,
+      },
+      {
+        name: "Apache Airflow",
+        note: "Workflow orchestration",
+        color: "#00c7a2",
+        icon: SiApacheairflow,
+      },
+      {
+        name: "DuckDB",
+        note: "In-process analytics",
+        color: "#fff000",
+        icon: SiDuckdb,
+      },
+      {
+        name: "PostgreSQL",
+        note: "Relational data",
+        color: "#699eca",
+        icon: SiPostgresql,
+      },
+    ],
+  },
+  {
+    title: "Cloud & Engineering",
+    items: [
+      {
+        name: "AWS",
+        note: "EMR · S3 · Athena · Glue · Lambda",
+        color: "#ff9900",
+        image: image("aws"),
+      },
+      {
+        name: "Azure Databricks",
+        note: "Cloud data platform",
+        color: "#ff5a43",
+        icon: SiDatabricks,
+      },
+      {
+        name: "Docker",
+        note: "Containers",
+        color: "#2496ed",
+        icon: SiDocker,
+      },
+      {
+        name: "FastAPI",
+        note: "Python APIs",
+        color: "#009688",
+        icon: SiFastapi,
+      },
+      {
+        name: "CI/CD",
+        note: "GitHub Actions",
+        color: "#70a5ff",
+        icon: SiGithubactions,
+      },
+    ],
+  },
+  {
+    title: "AI & GenAI",
+    items: [
+      {
+        name: "Agentic AI",
+        note: "Tool-using agents",
+        color: "#c2a4ff",
+        icon: LuBrainCircuit,
+      },
+      {
+        name: "LLMs & Prompting",
+        note: "Anthropic Claude",
+        color: "#d97757",
+        icon: SiAnthropic,
+      },
+      {
+        name: "RAG Pipelines",
+        note: "Retrieval augmented generation",
+        color: "#1c9b73",
+        icon: SiLangchain,
+      },
+      {
+        name: "Vector Search",
+        note: "Semantic retrieval",
+        color: "#64c4ff",
+        icon: LuSearch,
+      },
+      {
+        name: "ChromaDB",
+        note: "Vector database",
+        color: "#7a52aa",
+        icon: LuDatabase,
+      },
+      {
+        name: "Ollama",
+        note: "Local LLMs",
+        color: "#f3eee9",
+        icon: SiOllama,
+      },
+      {
+        name: "Google Gemini API",
+        note: "Generative AI",
+        color: "#8e75b2",
+        icon: SiGooglegemini,
+      },
+      {
+        name: "Databricks Genie",
+        note: "Natural-language analytics",
+        color: "#ff5a43",
+        icon: SiDatabricks,
+      },
+      {
+        name: "Pydantic",
+        note: "Validated AI outputs",
+        color: "#e92063",
+        icon: SiPydantic,
+      },
+    ],
+  },
 ];
-const textures = imageUrls.map((url) => textureLoader.load(url));
-
-const sphereGeometry = new THREE.SphereGeometry(1, 28, 28);
-
-const spheres = [...Array(30)].map(() => ({
-  scale: [0.7, 1, 0.8, 1, 1][Math.floor(Math.random() * 5)],
-}));
-
-type SphereProps = {
-  vec?: THREE.Vector3;
-  scale: number;
-  r?: typeof THREE.MathUtils.randFloatSpread;
-  material: THREE.MeshPhysicalMaterial;
-  isActive: boolean;
-};
-
-function SphereGeo({
-  vec = new THREE.Vector3(),
-  scale,
-  r = THREE.MathUtils.randFloatSpread,
-  material,
-  isActive,
-}: SphereProps) {
-  const api = useRef<RapierRigidBody | null>(null);
-
-  useFrame((_state, delta) => {
-    if (!isActive) return;
-    delta = Math.min(0.1, delta);
-    const impulse = vec
-      .copy(api.current!.translation())
-      .normalize()
-      .multiply(
-        new THREE.Vector3(
-          -50 * delta * scale,
-          -150 * delta * scale,
-          -50 * delta * scale
-        )
-      );
-
-    api.current?.applyImpulse(impulse, true);
-  });
-
-  return (
-    <RigidBody
-      linearDamping={0.75}
-      angularDamping={0.15}
-      friction={0.2}
-      position={[r(20), r(20) - 25, r(20) - 10]}
-      ref={api}
-      colliders={false}
-    >
-      <BallCollider args={[scale]} />
-      <CylinderCollider
-        rotation={[Math.PI / 2, 0, 0]}
-        position={[0, 0, 1.2 * scale]}
-        args={[0.15 * scale, 0.275 * scale]}
-      />
-      <mesh
-        castShadow
-        receiveShadow
-        scale={scale}
-        geometry={sphereGeometry}
-        material={material}
-        rotation={[0.3, 1, 1]}
-      />
-    </RigidBody>
-  );
-}
-
-type PointerProps = {
-  vec?: THREE.Vector3;
-  isActive: boolean;
-};
-
-function Pointer({ vec = new THREE.Vector3(), isActive }: PointerProps) {
-  const ref = useRef<RapierRigidBody>(null);
-
-  useFrame(({ pointer, viewport }) => {
-    if (!isActive) return;
-    const targetVec = vec.lerp(
-      new THREE.Vector3(
-        (pointer.x * viewport.width) / 2,
-        (pointer.y * viewport.height) / 2,
-        0
-      ),
-      0.2
-    );
-    ref.current?.setNextKinematicTranslation(targetVec);
-  });
-
-  return (
-    <RigidBody
-      position={[100, 100, 100]}
-      type="kinematicPosition"
-      colliders={false}
-      ref={ref}
-    >
-      <BallCollider args={[2]} />
-    </RigidBody>
-  );
-}
 
 const TechStack = () => {
-  const [isActive, setIsActive] = useState(false);
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      const scrollY = window.scrollY || document.documentElement.scrollTop;
-      const threshold = document
-        .getElementById("work")!
-        .getBoundingClientRect().top;
-      setIsActive(scrollY > threshold);
-    };
-    document.querySelectorAll(".header a").forEach((elem) => {
-      const element = elem as HTMLAnchorElement;
-      element.addEventListener("click", () => {
-        const interval = setInterval(() => {
-          handleScroll();
-        }, 10);
-        setTimeout(() => {
-          clearInterval(interval);
-        }, 1000);
-      });
-    });
-    window.addEventListener("scroll", handleScroll);
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-    };
-  }, []);
-  const materials = useMemo(() => {
-    return textures.map(
-      (texture) =>
-        new THREE.MeshPhysicalMaterial({
-          map: texture,
-          emissive: "#ffffff",
-          emissiveMap: texture,
-          emissiveIntensity: 0.3,
-          metalness: 0.5,
-          roughness: 1,
-          clearcoat: 0.1,
-        })
+    const section = sectionRef.current;
+    if (!section) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.12 }
     );
+
+    observer.observe(section);
+    return () => observer.disconnect();
   }, []);
 
   return (
-    <div className="techstack">
-      <h2> My Techstack</h2>
+    <section
+      className={`techstack${isVisible ? " is-visible" : ""}`}
+      ref={sectionRef}
+      aria-labelledby="techstack-title"
+    >
+      <div className="techstack-inner">
+        <header className="techstack-heading">
+          <p className="techstack-kicker">Tools I build with</p>
+          <h2 id="techstack-title">
+            My <span>Tech Stack</span>
+          </h2>
+          <p className="techstack-intro">
+            Data platforms, cloud engineering and applied AI - all in one
+            place.
+          </p>
+        </header>
 
-      <Canvas
-        shadows
-        gl={{ alpha: true, stencil: false, depth: false, antialias: false }}
-        camera={{ position: [0, 0, 20], fov: 32.5, near: 1, far: 100 }}
-        onCreated={(state) => (state.gl.toneMappingExposure = 1.5)}
-        className="tech-canvas"
-      >
-        <ambientLight intensity={1} />
-        <spotLight
-          position={[20, 20, 25]}
-          penumbra={1}
-          angle={0.2}
-          color="white"
-          castShadow
-          shadow-mapSize={[512, 512]}
-        />
-        <directionalLight position={[0, 5, -4]} intensity={2} />
-        <Physics gravity={[0, 0, 0]}>
-          <Pointer isActive={isActive} />
-          {spheres.map((props, i) => (
-            <SphereGeo
-              key={i}
-              {...props}
-              material={materials[Math.floor(Math.random() * materials.length)]}
-              isActive={isActive}
-            />
+        <div className="techstack-groups">
+          {techGroups.map((group, groupIndex) => (
+            <section
+              className="techstack-group"
+              key={group.title}
+              aria-labelledby={`techstack-group-${groupIndex}`}
+            >
+              <div className="techstack-group-heading">
+                <h3 id={`techstack-group-${groupIndex}`}>{group.title}</h3>
+                <span>{String(group.items.length).padStart(2, "0")} skills</span>
+              </div>
+              <ul className="techstack-grid">
+                {group.items.map((skill, index) => {
+                  const Icon = skill.icon;
+
+                  return (
+                    <li
+                      className="tech-card"
+                      key={skill.name}
+                      style={{
+                        transitionDelay: isVisible
+                          ? `${groupIndex * 450 + index * 45}ms`
+                          : "0ms",
+                      }}
+                    >
+                      <span
+                        className={`tech-card-mark${skill.image ? " has-image" : ""}`}
+                        style={{ color: skill.color }}
+                      >
+                        {skill.image ? (
+                          <img src={skill.image} alt="" loading="lazy" />
+                        ) : (
+                          Icon && <Icon aria-hidden="true" />
+                        )}
+                      </span>
+                      <span className="tech-card-copy">
+                        <span className="tech-card-name">{skill.name}</span>
+                        <span className="tech-card-note">{skill.note}</span>
+                      </span>
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
           ))}
-        </Physics>
-        <Environment
-          files="/models/char_enviorment.hdr"
-          environmentIntensity={0.5}
-          environmentRotation={[0, 4, 2]}
-        />
-        <EffectComposer enableNormalPass={false}>
-          <N8AO color="#0f002c" aoRadius={2} intensity={1.15} />
-        </EffectComposer>
-      </Canvas>
-    </div>
+        </div>
+      </div>
+    </section>
   );
 };
 

@@ -22,7 +22,8 @@
 .work-flex {
   width: 100%;
   display: flex;
-  height: 100%;
+  flex: 1 1 0;
+  min-height: 0;
   margin-left: -80px;
   padding-right: 120px;
   position: relative;
@@ -85,6 +86,32 @@
 .work-info > p {
   width: 90%;
 }
+.work-info .work-detail-heading {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+}
+.work-highlights {
+  display: grid;
+  gap: 3px;
+  margin: 4px 0 10px;
+  padding-left: 16px;
+}
+.work-highlights li {
+  color: #adacac;
+  font-size: 12px;
+  font-weight: 200;
+  line-height: 1.35;
+}
+.work-highlights li::marker {
+  color: var(--accentColor);
+}
+.work-info > .work-tools {
+  width: 100%;
+  font-size: 11px;
+  line-height: 1.35;
+}
 .work-image {
   display: flex;
   width: 100%;
@@ -92,6 +119,8 @@
 }
 .work-image-in {
   position: relative;
+  display: block;
+  width: 100%;
 }
 .work-link {
   position: absolute;
@@ -126,16 +155,20 @@
   object-fit: cover;
 }
 .work-image img {
+  display: block;
+  width: 100%;
   max-width: 100%;
   max-height: 350px;
+  object-fit: cover;
 }
 @media only screen and (max-height: 900px) {
   .work-image img {
-    max-height: 250px;
+    max-height: min(250px, 30vh);
   }
   .work-box {
     padding-top: 40px;
     padding-bottom: 40px;
+    gap: 25px;
   }
   .work-section h2 {
     font-size: 60px;
@@ -206,5 +239,6 @@
   }
   .work-flex {
     height: auto;
+    flex: none;
   }
 }

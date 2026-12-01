@@ -1,6 +1,7 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import "./styles/Loading.css";
 import { useLoading } from "../context/LoadingProvider";
+import BrandMark from "./BrandMark";
 
 import Marquee from "react-fast-marquee";
 
@@ -9,15 +10,51 @@ const Loading = ({ percent }: { percent: number }) => {
   const [loaded, setLoaded] = useState(false);
   const [isLoaded, setIsLoaded] = useState(false);
   const [clicked, setClicked] = useState(false);
+  const [displayPercent, setDisplayPercent] = useState(0);
+  const displayPercentRef = useRef(0);
+  const completionTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const welcomeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  if (percent >= 100) {
-    setTimeout(() => {
+  useEffect(() => {
+    if (percent < 100) {
+      displayPercentRef.current = percent;
+      setDisplayPercent(percent);
+      return;
+    }
+
+    const startTime = performance.now();
+    const startPercent = displayPercentRef.current;
+    let animationFrame = 0;
+    const animateProgress = (time: number) => {
+      const progress = Math.min((time - startTime) / 1500, 1);
+      const nextPercent = Math.round(
+        startPercent + (100 - startPercent) * progress
+      );
+      displayPercentRef.current = nextPercent;
+      setDisplayPercent(nextPercent);
+      if (progress < 1) {
+        animationFrame = requestAnimationFrame(animateProgress);
+      }
+    };
+    animationFrame = requestAnimationFrame(animateProgress);
+
+    return () => cancelAnimationFrame(animationFrame);
+  }, [percent]);
+
+  useEffect(() => {
+    if (displayPercent < 100) return;
+    completionTimer.current = setTimeout(() => {
       setLoaded(true);
-      setTimeout(() => {
+      welcomeTimer.current = setTimeout(() => {
         setIsLoaded(true);
       }, 1000);
     }, 600);
-  }
+
+    return () => {
+      if (completionTimer.current) clearTimeout(completionTimer.current);
+      if (welcomeTimer.current) clearTimeout(welcomeTimer.current);
+    };
+  }, [displayPercent]);
 
   useEffect(() => {
     import("./utils/initialFX").then((module) => {
@@ -31,7 +68,7 @@ const Loading = ({ percent }: { percent: number }) => {
         }, 900);
       }
     });
-  }, [isLoaded]);
+  }, [isLoaded, setIsLoading]);
 
   function handleMouseMove(e: React.MouseEvent<HTMLElement>) {
     const { currentTarget: target } = e;
@@ -45,8 +82,13 @@ const Loading = ({ percent }: { percent: number }) => {
   return (
     <>
       <div className="loading-header">
-        <a href="/#" className="loader-title" data-cursor="disable">
-          Logo
+        <a
+          href="/#"
+          className="loader-title"
+          data-cursor="disable"
+          aria-label="Pavan Kumar home"
+        >
+          <BrandMark />
         </a>
         <div className={`loaderGame ${clicked && "loader-out"}`}>
           <div className="loaderGame-container">
@@ -62,8 +104,12 @@ const Loading = ({ percent }: { percent: number }) => {
       <div className="loading-screen">
         <div className="loading-marquee">
           <Marquee>
-            <span> A Creative Developer</span> <span>A Creative Designer</span>
-            <span> A Creative Developer</span> <span>A Creative Designer</span>
+            <span>Data Engineering</span>
+            <span>Applied AI Systems</span>
+            <span>From Trusted Data to Production AI</span>
+            <span>Data Engineering</span>
+            <span>Applied AI Systems</span>
+            <span>From Trusted Data to Production AI</span>
           </Marquee>
         </div>
         <div
@@ -75,7 +121,7 @@ const Loading = ({ percent }: { percent: number }) => {
             <div className="loading-container">
               <div className="loading-content">
                 <div className="loading-content-in">
-                  Loading <span>{percent}%</span>
+                Loading <span>{displayPercent}%</span>
                 </div>
               </div>
               <div className="loading-box"></div>
@@ -94,17 +140,19 @@ export default Loading;
 
 export const setProgress = (setLoading: (value: number) => void) => {
   let percent: number = 0;
+  const updateLoading = (value: number) => {
+    percent = Math.min(100, Math.max(0, value));
+    setLoading(percent);
+  };
 
   let interval = setInterval(() => {
     if (percent <= 50) {
-      let rand = Math.round(Math.random() * 5);
-      percent = percent + rand;
-      setLoading(percent);
+      const rand = Math.round(Math.random() * 5);
+      updateLoading(percent + rand);
     } else {
       clearInterval(interval);
       interval = setInterval(() => {
-        percent = percent + Math.round(Math.random());
-        setLoading(percent);
+        updateLoading(percent + Math.round(Math.random()));
         if (percent > 91) {
           clearInterval(interval);
         }
@@ -114,16 +162,19 @@ export const setProgress = (setLoading: (value: number) => void) => {
 
   function clear() {
     clearInterval(interval);
-    setLoading(100);
+    updateLoading(100);
   }
 
   function loaded() {
     return new Promise<number>((resolve) => {
       clearInterval(interval);
+      if (percent >= 100) {
+        resolve(percent);
+        return;
+      }
       interval = setInterval(() => {
         if (percent < 100) {
-          percent++;
-          setLoading(percent);
+          updateLoading(percent + 1);
         } else {
           resolve(percent);
           clearInterval(interval);
@@ -131,5 +182,8 @@ export const setProgress = (setLoading: (value: number) => void) => {
       }, 2);
     });
   }
-  return { loaded, percent, clear };
+  function cancel() {
+    clearInterval(interval);
+  }
+  return { loaded, percent, clear, cancel };
 };

@@ -1,6 +1,19 @@
 import { useEffect, useRef } from "react";
 import "./styles/WhatIDo.css";
+import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger);
+
+const dataEngineeringTools = [
+  { tool: "Python / PySpark", use: "Pipelines & transforms" },
+  { tool: "Apache Spark", use: "Distributed compute" },
+  { tool: "Databricks", use: "Cloud pipelines" },
+  { tool: "Delta Lake", use: "Reliable tables" },
+  { tool: "Apache Airflow", use: "Orchestration" },
+  { tool: "AWS EMR / S3", use: "Cloud compute & storage" },
+  { tool: "Unity Catalog", use: "Governance & access" },
+];
 
 const WhatIDo = () => {
   const containerRef = useRef<(HTMLDivElement | null)[]>([]);
@@ -8,19 +21,50 @@ const WhatIDo = () => {
     containerRef.current[index] = el;
   };
   useEffect(() => {
+    const cards = containerRef.current.filter(
+      (container): container is HTMLDivElement => container !== null
+    );
+    const touchHandlers: Array<{
+      container: HTMLDivElement;
+      handler: () => void;
+    }> = [];
+
     if (ScrollTrigger.isTouch) {
-      containerRef.current.forEach((container) => {
-        if (container) {
-          container.classList.remove("what-noTouch");
-          container.addEventListener("click", () => handleClick(container));
-        }
+      cards.forEach((container) => {
+        container.classList.remove("what-noTouch");
+        const handler = () => handleClick(container);
+        container.addEventListener("click", handler);
+        touchHandlers.push({ container, handler });
       });
     }
+
+    let activeCardIndex = -1;
+    const setActiveCard = (index: number) => {
+      if (activeCardIndex === index) return;
+      activeCardIndex = index;
+      cards.forEach((card, cardIndex) => {
+        card.classList.toggle("what-content-active", cardIndex === index);
+        card.classList.toggle("what-sibling", cardIndex !== index);
+      });
+    };
+    const clearActiveCard = () => {
+      activeCardIndex = -1;
+      cards.forEach((card) => {
+        card.classList.remove("what-content-active", "what-sibling");
+      });
+    };
+    const scrollTrigger = ScrollTrigger.create({
+      trigger: ".whatIDO",
+      start: "top 75%",
+      end: "bottom 25%",
+      onUpdate: ({ progress }) => setActiveCard(progress < 0.5 ? 0 : cards.length - 1),
+      onLeaveBack: clearActiveCard,
+    });
+
     return () => {
-      containerRef.current.forEach((container) => {
-        if (container) {
-          container.removeEventListener("click", () => handleClick(container));
-        }
+      scrollTrigger.kill();
+      touchHandlers.forEach(({ container, handler }) => {
+        container.removeEventListener("click", handler);
       });
     };
   }, []);
@@ -87,24 +131,23 @@ const WhatIDo = () => {
             <div className="what-corner"></div>
 
             <div className="what-content-in">
-              <h3>DEVELOP</h3>
-              <h4>Description</h4>
+              <h3>DATA ENGINEERING</h3>
+              <h4>What I build</h4>
               <p>
-                Lorem ipsum dolor sit amet consectetur adipisicing elit. Quas
-                quia aliquid laboriosam ducimus sit molestiae.
+                Reliable pipelines, trusted data, and cloud-scale products.
+                Databricks is a tool; dependable data is the goal.
               </p>
-              <h5>Skillset & tools</h5>
+              <h5>Tools I use</h5>
               <div className="what-content-flex">
-                <div className="what-tags">JavaScript</div>
-                <div className="what-tags">TypeScript</div>
-                <div className="what-tags">Three.js</div>
-                <div className="what-tags">React</div>
-                <div className="what-tags">Css</div>
-                <div className="what-tags">Node.js</div>
-                <div className="what-tags">Next.js</div>
-                <div className="what-tags">Express.js</div>
-                <div className="what-tags">PHP</div>
-                <div className="what-tags">MySql</div>
+                {dataEngineeringTools.map(({ tool, use }) => (
+                  <div className="what-tags what-tool-tag" key={tool}>
+                    <span>{tool}</span>
+                    <span className="what-tool-divider" aria-hidden="true">
+                      |
+                    </span>
+                    <span className="what-tag-use">{use}</span>
+                  </div>
+                ))}
               </div>
               <div className="what-arrow"></div>
             </div>
@@ -128,22 +171,27 @@ const WhatIDo = () => {
             </div>
             <div className="what-corner"></div>
             <div className="what-content-in">
-              <h3>DESIGN</h3>
-              <h4>Description</h4>
+              <h3>AI ENGINEERING</h3>
+              <h4>What I deliver</h4>
               <p>
-                Lorem ipsum dolor sit amet consectetur adipisicing elit. Quas
-                quia aliquid laboriosam ducimus sit molestiae
+                I build on strong data foundations to deliver agentic and GenAI
+                solutions end to end - from requirements and design through
+                evaluation, deployment, and production delivery.
               </p>
-              <h5>Skillset & tools</h5>
+              <h5>Tools I use</h5>
               <div className="what-content-flex">
-                <div className="what-tags">Blender</div>
-                <div className="what-tags">Zbrush</div>
-                <div className="what-tags">UI Design</div>
-                <div className="what-tags">Motion</div>
-                <div className="what-tags">Rigging</div>
-                <div className="what-tags">3D Animation</div>
-                <div className="what-tags">Character Design</div>
-                <div className="what-tags">Modelling</div>
+                <div className="what-tags">LLMs & Prompt Eng.</div>
+                <div className="what-tags">RAG Pipelines</div>
+                <div className="what-tags">Databricks Genie</div>
+                <div className="what-tags">Vector Search</div>
+                <div className="what-tags">ChromaDB</div>
+                <div className="what-tags">FastAPI</div>
+                <div className="what-tags">Python</div>
+                <div className="what-tags">Ollama</div>
+                <div className="what-tags">Gemini API</div>
+                <div className="what-tags">AWS Lambda</div>
+                <div className="what-tags">Pydantic</div>
+                <div className="what-tags">CI/CD</div>
               </div>
               <div className="what-arrow"></div>
             </div>

@@ -1,65 +1,33 @@
-# My Portfolio Website - Overview 🚀
+# Pavan Kumar Portfolio
 
-This repository contains the open-source version of my personal portfolio website.  
-Feel free to explore the code and use it for learning and inspiration.
+A responsive portfolio for Pavan Kumar, AI Data Engineer at Infocepts. Built with React, TypeScript, Vite, and GSAP.
 
----
+## Requirements
 
-## ⚠️ Usage Notice
+- Node.js 18 or newer
+- npm
 
-This project is shared for learning purposes only.
+## Run locally
 
-Please do NOT:
-- Clone or replicate the full website or design
-- Repost it with minor content changes
-- Use this project for commercial/client work
-- Create tutorials or content using this exact project
+```bash
+npm install
+npm run dev
+```
 
-If you use parts of the code, you must provide proper credit linking back to the original repository.
+## Build and preview
 
-Build your own version — don’t just copy.
+```bash
+npm run build
+npm run preview
+```
 
-— Moncy Yohannan
+The production build is written to `dist/`.
 
----
+## Deploy
 
-## 🛠️ Instructions
+The project is configured for Vercel. Import the GitHub repository in Vercel and use:
 
-I have modified the GSAP Club plugins using trial versions.  
-⚠️ Note: Trial plugins cannot be used for production or hosting.
+- Build command: `npm run build`
+- Output directory: `dist`
 
-For official GSAP Club plugins, refer here:  
-https://gsap.com/docs/v3/Installation/
-
----
-
-## ⚙️ Tech Stack
-
-React • TypeScript • GSAP • Three.js • WebGL • HTML • CSS • JavaScript
-
----
-
-## 🎨 Assets Usage
-
-Some 3D assets included in this repository are free to use for learning purposes.
-
-However:
-
-- The original 3D avatar used on my live portfolio is NOT included in this repository
-- That avatar is a custom asset created over ~1 month
-- It is not open source and not available for reuse
-
-Any usage, extraction, or redistribution of that avatar from my live website is strictly prohibited.
-
----
-
-![Protfolio-Preview](https://github.com/user-attachments/assets/3c4557e7-6392-4928-b8a9-7b2476ef4edd)
-
----
-
-## 📄 License
-
-This project is licensed under the Personal Portfolio License (PPL) v1.0.
-
-See the LICENSE file for full details
-
+`vercel.json` includes the SPA fallback rewrite. Deployments can then run automatically from pushes to the configured production branch.

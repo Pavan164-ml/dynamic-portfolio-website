@@ -1,33 +1,88 @@
 .cursor-main {
-  --size: 0px;
   position: fixed;
-  top: calc(var(--size) / -2);
-  left: calc(var(--size) / -2);
-  width: var(--size);
-  height: var(--size);
-  border-radius: 50px;
-  pointer-events: none;
+  top: 0;
+  left: 0;
   z-index: 99;
-  background-color: #e6c3ff;
-  box-shadow: 0px 0px 30px 0px rgb(175, 131, 255);
-  mix-blend-mode: difference;
-  transition: top 0.3s ease-out, left 0.3s ease-out, width 0.3s ease-out,
-    height 0.3s ease-out;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform, opacity;
+  transition: opacity 140ms ease;
 }
-.cursor-icons {
-  top: 10px;
-  left: 10px;
-  height: calc(var(--cursorH) - 20px);
-  transition: all 0.5s ease-out, height 0.5s ease-in-out;
+
+.cursor-main::before {
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(194, 164, 255, 0.55);
+  border-radius: inherit;
+  background-color: rgba(194, 164, 255, 0.035);
+  content: "";
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    background-color 180ms ease;
 }
+
+.cursor-main::after {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: var(--accentColor);
+  box-shadow: 0 0 8px rgba(194, 164, 255, 0.45);
+  content: "";
+  transform: translate(-50%, -50%);
+}
+
+.cursor-visible {
+  opacity: 1;
+}
+
+.cursor-icons::before {
+  transform: scale(1.3);
+  border-color: rgba(194, 164, 255, 0.8);
+  background-color: rgba(194, 164, 255, 0.08);
+}
+
 .cursor-disable {
-  --size: 0px;
+  opacity: 0;
 }
-@media only screen and (min-width: 600px) {
-  .cursor-main {
-    --size: 50px;
+
+@media (hover: hover) and (pointer: fine) and (min-width: 600px) {
+  body,
+  a,
+  button,
+  [role="button"],
+  input,
+  select,
+  textarea {
+    cursor: none;
   }
-  .cursor-disable {
-    --size: 0px;
+
+  [data-cursor="disable"] {
+    cursor: auto;
+  }
+
+  a[data-cursor="disable"],
+  button[data-cursor="disable"],
+  .hover-link[data-cursor="disable"] {
+    cursor: pointer;
+  }
+}
+
+@media (pointer: coarse), (max-width: 599px) {
+  .cursor-main {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor-main,
+  .cursor-main::before {
+    transition: none;
   }
 }

@@ -4,61 +4,82 @@ import gsap from "gsap";
 
 const Cursor = () => {
   const cursorRef = useRef<HTMLDivElement>(null);
+
   useEffect(() => {
-    let hover = false;
-    let rafId: number;
-    const cursor = cursorRef.current!;
-    const mousePos = { x: 0, y: 0 };
-    const cursorPos = { x: 0, y: 0 };
-    const handleMouseMove = (e: MouseEvent) => {
-      mousePos.x = e.clientX;
-      mousePos.y = e.clientY;
-    };
-    document.addEventListener("mousemove", handleMouseMove);
-    const loop = () => {
-      if (!hover) {
-        const delay = 6;
-        cursorPos.x += (mousePos.x - cursorPos.x) / delay;
-        cursorPos.y += (mousePos.y - cursorPos.y) / delay;
-        gsap.to(cursor, { x: cursorPos.x, y: cursorPos.y, duration: 0.1 });
-      }
-      rafId = requestAnimationFrame(loop);
-    };
-    rafId = requestAnimationFrame(loop);
-    const elements = document.querySelectorAll("[data-cursor]");
-    elements.forEach((item) => {
-      const element = item as HTMLElement;
-      element.addEventListener("mouseover", handleMouseOver);
-      element.addEventListener("mouseout", handleMouseOut);
+    const cursor = cursorRef.current;
+    if (
+      !cursor ||
+      !window.matchMedia(
+        "(hover: hover) and (pointer: fine) and (min-width: 600px)"
+      ).matches
+    ) {
+      return;
+    }
+
+    gsap.set(cursor, { xPercent: -50, yPercent: -50 });
+    const moveX = gsap.quickTo(cursor, "x", {
+      duration: 0.16,
+      ease: "power3.out",
     });
-    function handleMouseOver(e: MouseEvent) {
-      const target = e.currentTarget as HTMLElement;
-      const rect = target.getBoundingClientRect();
+    const moveY = gsap.quickTo(cursor, "y", {
+      duration: 0.16,
+      ease: "power3.out",
+    });
+    let hasMoved = false;
+
+    const handleMouseMove = (event: MouseEvent) => {
+      if (!hasMoved) {
+        gsap.set(cursor, { x: event.clientX, y: event.clientY });
+        hasMoved = true;
+      } else {
+        moveX(event.clientX);
+        moveY(event.clientY);
+      }
+      cursor.classList.add("cursor-visible");
+    };
+
+    const handleMouseEnter = (event: MouseEvent) => {
+      const target = event.currentTarget as HTMLElement;
+      cursor.classList.toggle("cursor-icons", target.dataset.cursor === "icons");
+      cursor.classList.toggle(
+        "cursor-disable",
+        target.dataset.cursor === "disable"
+      );
+    };
+
+    const handleMouseLeave = (event: MouseEvent) => {
+      const target = event.currentTarget as HTMLElement;
       if (target.dataset.cursor === "icons") {
-        cursor.classList.add("cursor-icons");
-        gsap.to(cursor, { x: rect.left, y: rect.top, duration: 0.1 });
-        cursor.style.setProperty("--cursorH", `${rect.height}px`);
-        hover = true;
+        cursor.classList.remove("cursor-icons");
       }
       if (target.dataset.cursor === "disable") {
-        cursor.classList.add("cursor-disable");
+        cursor.classList.remove("cursor-disable");
       }
-    }
-    function handleMouseOut() {
-      cursor.classList.remove("cursor-disable", "cursor-icons");
-      hover = false;
-    }
+    };
+
+    const handleDocumentLeave = () =>
+      cursor.classList.remove("cursor-visible");
+    const elements = document.querySelectorAll<HTMLElement>("[data-cursor]");
+
+    document.addEventListener("mousemove", handleMouseMove);
+    document.addEventListener("mouseleave", handleDocumentLeave);
+    elements.forEach((element) => {
+      element.addEventListener("mouseenter", handleMouseEnter);
+      element.addEventListener("mouseleave", handleMouseLeave);
+    });
+
     return () => {
-      cancelAnimationFrame(rafId);
       document.removeEventListener("mousemove", handleMouseMove);
-      elements.forEach((item) => {
-        const element = item as HTMLElement;
-        element.removeEventListener("mouseover", handleMouseOver);
-        element.removeEventListener("mouseout", handleMouseOut);
+      document.removeEventListener("mouseleave", handleDocumentLeave);
+      elements.forEach((element) => {
+        element.removeEventListener("mouseenter", handleMouseEnter);
+        element.removeEventListener("mouseleave", handleMouseLeave);
       });
+      gsap.killTweensOf(cursor);
     };
   }, []);
-  return <div className="cursor-main" ref={cursorRef}></div>;
+
+  return <div className="cursor-main" ref={cursorRef} aria-hidden="true" />;
 };
 
 export default Cursor;

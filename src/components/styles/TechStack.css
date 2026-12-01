@@ -137,6 +137,7 @@
   background-color: rgba(194, 164, 255, 0.06);
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.2);
   transform: translateY(-4px);
+  transition-delay: 0ms !important;
 }
 
 .tech-card-mark {

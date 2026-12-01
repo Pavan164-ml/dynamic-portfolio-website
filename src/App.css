@@ -1,6 +1,10 @@
 .section-container {
   width: 1300px;
 }
+#smooth-wrapper {
+  position: relative;
+  z-index: 2;
+}
 .title,
 .para {
   font-kerning: none;

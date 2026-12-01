@@ -1,34 +1,64 @@
-import { PropsWithChildren } from "react";
+import { useLoading } from "../context/LoadingProvider";
 import "./styles/Landing.css";
 
-const Landing = ({ children }: PropsWithChildren) => {
+const Landing = () => {
+  const { setLoading } = useLoading();
+
+  const handlePortraitLoad = () => setLoading(100);
+  const handlePortraitError = () => {
+    console.error("Failed to load the hero portrait.");
+    setLoading(100);
+  };
+
   return (
-    <>
-      <div className="landing-section" id="landingDiv">
-        <div className="landing-container">
-          <div className="landing-intro">
-            <h2>Hello! I'm</h2>
-            <h1>
-              MONCY
-              <br />
-              <span>YOHANNAN</span>
-            </h1>
-          </div>
-          <div className="landing-info">
-            <h3>A Creative</h3>
-            <h2 className="landing-info-h2">
-              <div className="landing-h2-1">Designer</div>
-              <div className="landing-h2-2">Developer</div>
-            </h2>
-            <h2>
-              <div className="landing-h2-info">Developer</div>
-              <div className="landing-h2-info-1">Designer</div>
-            </h2>
+    <section className="landing-section" id="landingDiv">
+      <div className="landing-hero">
+        <div className="landing-copy">
+          <p className="landing-eyebrow">Data Engineering · Applied AI</p>
+          <h1 className="landing-name">
+            Pavan
+            <span>Kumar</span>
+          </h1>
+          <p className="landing-role">
+            <span>Data Engineer</span> building <span>applied AI</span> systems
+          </p>
+          <p className="landing-info-copy">
+            I build reliable data platforms and practical AI systems, from clean
+            pipelines to production-ready applications.
+          </p>
+          <div className="landing-actions">
+            <a className="landing-action-primary" href="#work">
+              Explore my work <span aria-hidden="true">↗</span>
+            </a>
+            <a className="landing-action-secondary" href="#contact">
+              Get in touch
+            </a>
           </div>
         </div>
-        {children}
+        <figure className="landing-visual">
+          <div className="landing-avatar-frame">
+            <img
+              className="landing-portrait"
+              src="/images/pavan-kumar-portrait.webp"
+              alt="Portrait of Pavan Kumar"
+              loading="eager"
+              decoding="async"
+              onLoad={handlePortraitLoad}
+              onError={handlePortraitError}
+            />
+            <div className="landing-photo-label" aria-hidden="true">
+              <span>DATA ENGINEER</span>
+              <span className="landing-photo-divider">/</span>
+              <span>APPLIED AI</span>
+            </div>
+          </div>
+          <figcaption className="landing-visual-caption">
+            <span aria-hidden="true" />
+            Bengaluru, India
+          </figcaption>
+        </figure>
       </div>
-    </>
+    </section>
   );
 };
 
