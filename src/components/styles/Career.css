@@ -41,7 +41,7 @@
 
 .career-info-box {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 64px minmax(0, 1fr);
+  grid-template-columns: minmax(0, 0.75fr) 48px minmax(0, 1.25fr);
   margin-bottom: 50px;
 }
 
@@ -123,7 +123,7 @@
 .career-timeline {
   position: absolute;
   top: -50px;
-  left: 50%;
+  left: 38%;
   transform: translateX(-50%);
   width: 3px;
   height: 100%;
