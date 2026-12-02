@@ -7,12 +7,33 @@ gsap.registerPlugin(ScrollTrigger);
 
 const dataEngineeringTools = [
   { tool: "Python / PySpark", use: "Pipelines & transforms" },
-  { tool: "Apache Spark", use: "Distributed compute" },
-  { tool: "Databricks", use: "Cloud pipelines" },
-  { tool: "Delta Lake", use: "Reliable tables" },
-  { tool: "Apache Airflow", use: "Orchestration" },
+  { tool: "Apache Spark / Spark SQL", use: "Distributed compute" },
+  { tool: "Databricks / Delta Lake", use: "Lakehouse pipelines" },
+  { tool: "Databricks Jobs", use: "Native orchestration" },
+  { tool: "Apache Airflow", use: "Workflow orchestration" },
+  { tool: "dbt / MetricFlow", use: "SQL transforms & metrics" },
   { tool: "AWS EMR / S3", use: "Cloud compute & storage" },
   { tool: "Unity Catalog", use: "Governance & access" },
+  { tool: "GitHub Actions", use: "CI/CD automation" },
+];
+
+const aiEngineeringTools = [
+  "Agentic AI & architecture",
+  "MCP",
+  "LangGraph",
+  "LangChain",
+  "RAG pipelines",
+  "Vector Search",
+  "Databricks Genie",
+  "Mosaic AI",
+  "Databricks Apps",
+  "OpenAI models",
+  "Claude models",
+  "Google Gemini API",
+  "Ollama",
+  "MLflow",
+  "FastAPI",
+  "Pydantic",
 ];
 
 const WhatIDo = () => {
@@ -134,8 +155,9 @@ const WhatIDo = () => {
               <h3>DATA ENGINEERING</h3>
               <h4>What I build</h4>
               <p>
-                Reliable pipelines, trusted data, and cloud-scale products.
-                Databricks is a tool; dependable data is the goal.
+                I build reliable, cloud-scale data platforms—from ingestion and
+                transformation through orchestration and governance—so
+                analytics and AI run on trusted, production-ready data.
               </p>
               <h5>Tools I use</h5>
               <div className="what-content-flex">
@@ -174,24 +196,17 @@ const WhatIDo = () => {
               <h3>AI ENGINEERING</h3>
               <h4>What I deliver</h4>
               <p>
-                I build on strong data foundations to deliver agentic and GenAI
-                solutions end to end - from requirements and design through
-                evaluation, deployment, and production delivery.
+                I build production GenAI and agentic systems that connect
+                models to enterprise data using RAG, tool calling, and MCP—from
+                architecture and evaluation through deployment.
               </p>
               <h5>Tools I use</h5>
               <div className="what-content-flex">
-                <div className="what-tags">LLMs & Prompt Eng.</div>
-                <div className="what-tags">RAG Pipelines</div>
-                <div className="what-tags">Databricks Genie</div>
-                <div className="what-tags">Vector Search</div>
-                <div className="what-tags">ChromaDB</div>
-                <div className="what-tags">FastAPI</div>
-                <div className="what-tags">Python</div>
-                <div className="what-tags">Ollama</div>
-                <div className="what-tags">Gemini API</div>
-                <div className="what-tags">AWS Lambda</div>
-                <div className="what-tags">Pydantic</div>
-                <div className="what-tags">CI/CD</div>
+                {aiEngineeringTools.map((tool) => (
+                  <div className="what-tags" key={tool}>
+                    {tool}
+                  </div>
+                ))}
               </div>
               <div className="what-arrow"></div>
             </div>

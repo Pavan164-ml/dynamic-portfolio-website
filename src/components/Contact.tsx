@@ -68,7 +68,15 @@ const Contact = () => {
           </div>
           <div className="contact-box">
             <h2>
-              Designed and Developed <br /> by <span>Pavan Kumar</span>
+              Original work by{" "}
+              <a
+                href="https://github.com/MoncyDev"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Moncy Yohannan
+              </a>
+              <br /> Customized by <span>Pavan Kumar</span>
             </h2>
             <h5>
               <MdCopyright /> 2026

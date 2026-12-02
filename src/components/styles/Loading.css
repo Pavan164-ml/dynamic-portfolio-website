@@ -59,6 +59,7 @@
 }
 .loading-clicked {
   transition-delay: 0ms;
+  transition-duration: 0.25s;
   transition-timing-function: cubic-bezier(0.33, 0.11, 1, 0.72);
   transform: scale(1);
   min-width: calc(100vw + 5000px);

@@ -1,3 +1,4 @@
+import portraitImage from "../assets/portfolio image blend.png";
 import { useLoading } from "../context/LoadingProvider";
 import "./styles/Landing.css";
 
@@ -39,7 +40,7 @@ const Landing = () => {
           <div className="landing-avatar-frame">
             <img
               className="landing-portrait"
-              src="/images/pavan-kumar-portrait.webp"
+              src={portraitImage}
               alt="Portrait of Pavan Kumar"
               loading="eager"
               decoding="async"

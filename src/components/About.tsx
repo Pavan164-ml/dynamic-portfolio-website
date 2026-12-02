@@ -1,4 +1,31 @@
 import "./styles/About.css";
+import { MdArrowOutward } from "react-icons/md";
+
+type Credential = {
+  name: string;
+  url?: string;
+  award?: boolean;
+};
+
+const credentials: Credential[] = [
+  {
+    name: "Databricks Certified Data Engineer Associate",
+    url: "https://credentials.databricks.com/79197a97-3bc0-430d-a7d8-914bf429aba7#acc.aNwsWQ4h",
+  },
+  {
+    name: "AWS Machine Learning – Specialty",
+    url: "https://cp.certmetrics.com/amazon/en/public/verify/credential/47f35b146e404ea2ab65166b1fa32c4d",
+  },
+  {
+    name: "AWS Developer – Associate",
+    url: "https://cp.certmetrics.com/amazon/en/public/verify/credential/JJTEZQGDYN11Q45T",
+  },
+  { name: "Claude Certified Developer" },
+  {
+    name: "2x Outstanding & 3x Applause Awards (Deloitte)",
+    award: true,
+  },
+];
 
 const About = () => {
   return (
@@ -22,16 +49,34 @@ const About = () => {
       >
         <p className="about-highlights-label">Certifications &amp; recognition</p>
         <div className="about-credentials">
-          <div className="cred-badge">
-            Databricks Certified Data Engineer Associate
-          </div>
-          <div className="cred-badge">Azure Data Engineer Associate</div>
-          <div className="cred-badge">AWS Machine Learning – Specialty</div>
-          <div className="cred-badge">AWS Developer – Associate</div>
-          <div className="cred-badge">Claude Certified Developer</div>
-          <div className="cred-badge award-badge">
-            2x Outstanding &amp; 3x Applause Awards (Deloitte)
-          </div>
+          {credentials.map((credential) => {
+            const className = `cred-badge${credential.award ? " award-badge" : ""}`;
+            const content = (
+              <>
+                {credential.name}
+                {credential.url && (
+                  <MdArrowOutward className="cred-link-icon" aria-hidden="true" />
+                )}
+              </>
+            );
+
+            return credential.url ? (
+              <a
+                className={className}
+                href={credential.url}
+                key={credential.name}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${credential.name} (opens in a new tab)`}
+              >
+                {content}
+              </a>
+            ) : (
+              <div className={className} key={credential.name}>
+                {content}
+              </div>
+            );
+          })}
         </div>
       </aside>
     </section>

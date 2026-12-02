@@ -104,6 +104,11 @@
   font-size: 13px;
   font-weight: 400;
   line-height: 1.45;
+  transition:
+    border-color 220ms ease,
+    background-color 220ms ease,
+    box-shadow 220ms ease,
+    transform 220ms ease;
 }
 
 .cred-badge::before {
@@ -115,6 +120,33 @@
   content: "";
 }
 
+.cred-badge[href] {
+  text-decoration: none;
+}
+
+.cred-badge[href]:hover,
+.cred-badge[href]:focus-visible {
+  transform: translateY(-4px);
+  border-color: rgba(194, 164, 255, 0.55);
+  background-color: rgba(194, 164, 255, 0.1);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.2);
+}
+
+.cred-link-icon {
+  flex: 0 0 auto;
+  margin-left: auto;
+  opacity: 0.65;
+  transition:
+    opacity 220ms ease,
+    transform 220ms ease;
+}
+
+.cred-badge[href]:hover .cred-link-icon,
+.cred-badge[href]:focus-visible .cred-link-icon {
+  transform: translate(2px, -2px);
+  opacity: 1;
+}
+
 .award-badge {
   grid-column: 1 / -1;
   border-color: rgba(255, 215, 0, 0.2);
@@ -124,6 +156,13 @@
 
 .award-badge::before {
   background: #f0cd61;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cred-badge,
+  .cred-link-icon {
+    transition: none;
+  }
 }
 
 @media only screen and (max-width: 900px) {

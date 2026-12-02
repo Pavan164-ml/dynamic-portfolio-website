@@ -62,8 +62,14 @@ a.contact-social {
   font-size: 23px;
   margin: 0;
 }
-.contact-box h2 > span {
+.contact-box h2 > span,
+.contact-box h2 > a {
   color: var(--accentColor);
+}
+.contact-box h2 > a {
+  text-decoration: underline;
+  text-decoration-color: rgba(194, 164, 255, 0.45);
+  text-underline-offset: 3px;
 }
 .contact-box h5 {
   font-size: 20px;

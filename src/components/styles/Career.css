@@ -33,28 +33,47 @@
   position: relative;
   display: flex;
   flex-direction: column;
+  width: 100%;
   margin: 0px auto;
 }
 .career-info-box {
-  display: flex;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 64px minmax(0, 1fr);
   margin-bottom: 50px;
+}
+.career-info-in {
+  grid-column: 1;
+  grid-row: 1;
+}
+.career-points {
+  grid-column: 3;
+  grid-row: 1;
 }
 
 .career-info-box:last-child {
   margin-bottom: 0;
 }
-.career-info-box p {
-  width: 40%;
-  font-size: 18px;
-  font-weight: 300;
+.career-points {
+  display: grid;
+  gap: 12px;
   margin: 0;
+  padding-left: 20px;
+  color: #d7d2dc;
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 1.6;
+}
+.career-points li::marker {
+  color: var(--accentColor);
+}
+.career-points strong {
+  color: #f0e9fb;
+  font-weight: 600;
 }
 .career-info-in {
   display: flex;
-  width: 40%;
-  justify-content: space-between;
-  gap: 50px;
+  flex-direction: column;
+  gap: 18px;
 }
 .career-info h3 {
   font-size: clamp(18px, 1.3vw, 20px);
@@ -151,16 +170,8 @@
   .career-info h3 {
     font-size: clamp(18px, 1.3vw, 20px);
   }
-  .career-info-box p {
+  .career-points {
     font-size: 14px;
-  }
-  .career-info-in {
-    width: 45%;
-    gap: 20px;
-  }
-
-  .career-info-box p {
-    width: 45%;
   }
 }
 @media only screen and (max-width: 1025px) {
@@ -173,12 +184,13 @@
 }
 @media only screen and (max-width: 900px) {
   .career-info-box {
+    display: flex;
     flex-direction: column;
     gap: 10px;
     margin-bottom: 70px;
   }
   .career-info-in,
-  .career-info-box p {
+  .career-points {
     width: 100%;
     padding-left: 10%;
     box-sizing: border-box;
@@ -207,7 +219,7 @@
     font-size: 20px;
   }
   .career-info-in,
-  .career-info-box p {
+  .career-points {
     padding-left: 5%;
   }
   .career-section {

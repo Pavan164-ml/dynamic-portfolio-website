@@ -47,8 +47,8 @@ const Loading = ({ percent }: { percent: number }) => {
       setLoaded(true);
       welcomeTimer.current = setTimeout(() => {
         setIsLoaded(true);
-      }, 1000);
-    }, 600);
+      }, 800);
+    }, 400);
 
     return () => {
       if (completionTimer.current) clearTimeout(completionTimer.current);
@@ -65,7 +65,7 @@ const Loading = ({ percent }: { percent: number }) => {
             module.initialFX();
           }
           setIsLoading(false);
-        }, 900);
+        }, 250);
       }
     });
   }, [isLoaded, setIsLoading]);
