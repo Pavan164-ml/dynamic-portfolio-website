@@ -42,7 +42,7 @@ const experience: CareerEntry[] = [
   {
     role: "Senior Data Engineer (AI/GenAI Systems)",
     company: "Deloitte USI",
-    date: "SEP 2025 – PRESENT",
+    date: "SEP 2025 – AUG 2026",
     points: [
       <>
         Partnered with business stakeholders to extend curated fact tables with
@@ -70,7 +70,7 @@ const experience: CareerEntry[] = [
   {
     role: "AI Data Engineer",
     company: "InfoCepts",
-    date: "SEP 2026 – NOW",
+    date: "SEP 2026 – PRESENT",
     points: [
       <>
         Own end-to-end agentic AI solution delivery in the Databricks ecosystem,
