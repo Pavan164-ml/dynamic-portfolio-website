@@ -4,6 +4,7 @@ import { LoadingProvider } from "./context/LoadingProvider";
 import "./App.css";
 
 const MainContainer = lazy(() => import("./components/MainContainer"));
+const isGitHubPages = import.meta.env.VITE_GITHUB_PAGES === "true";
 
 const App = () => {
   return (
@@ -13,7 +14,7 @@ const App = () => {
           <MainContainer />
         </Suspense>
       </LoadingProvider>
-      <Analytics />
+      {!isGitHubPages && <Analytics />}
     </>
   );
 };

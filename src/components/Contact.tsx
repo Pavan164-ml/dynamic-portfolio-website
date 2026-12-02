@@ -87,7 +87,7 @@ const Contact = () => {
           <SocialIcons />
           <a
             className="contact-resume"
-            href="/Pavan_Kumar_Resume.pdf"
+            href={`${import.meta.env.BASE_URL}Pavan_Kumar_Resume.pdf`}
             target="_blank"
             rel="noopener noreferrer"
             data-cursor="disable"

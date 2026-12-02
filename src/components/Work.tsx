@@ -16,6 +16,9 @@ type Project = {
   image: string;
 };
 
+const projectImage = (filename: string) =>
+  `${import.meta.env.BASE_URL}images/projects/${filename}`;
+
 const projects: Project[] = [
   {
     title: "Genie Analytics",
@@ -26,7 +29,7 @@ const projects: Project[] = [
       <>Curated table metadata and business glossaries to improve query accuracy.</>,
     ],
     skills: ["Databricks Genie", "Databricks SQL", "Unity Catalog", "Semantic curation"],
-    image: "/images/projects/genie-analytics.svg",
+    image: projectImage("genie-analytics.svg"),
   },
   {
     title: "Lakehouse Migration",
@@ -56,7 +59,7 @@ const projects: Project[] = [
       "Databricks Workflows",
       "AWS Athena",
     ],
-    image: "/images/projects/lakehouse-migration.svg",
+    image: projectImage("lakehouse-migration.svg"),
   },
   {
     title: "Anomaly Detection",
@@ -79,7 +82,7 @@ const projects: Project[] = [
       "Trend analysis",
       "Custom reporting scripts",
     ],
-    image: "/images/projects/lakehouse-monitoring.svg",
+    image: projectImage("lakehouse-monitoring.svg"),
   },
   {
     title: "Lakemind",
@@ -102,7 +105,7 @@ const projects: Project[] = [
       "FastAPI",
       "Docker",
     ],
-    image: "/images/projects/lakemind.svg",
+    image: projectImage("lakemind.svg"),
   },
   {
     title: "Metaforge",
@@ -129,7 +132,7 @@ const projects: Project[] = [
       "Databricks Jobs API",
       "Human-in-the-loop review",
     ],
-    image: "/images/projects/metaforge.svg",
+    image: projectImage("metaforge.svg"),
   },
   {
     title: "Serverless AI",
@@ -141,7 +144,7 @@ const projects: Project[] = [
       <>Integrated Gemini for low-latency, context-aware responses and designed for future RAG knowledge sources.</>,
     ],
     skills: ["AWS Lambda", "API Gateway", "Amazon S3", "Python", "Gemini API", "RAG"],
-    image: "/images/projects/serverless-ai.svg",
+    image: projectImage("serverless-ai.svg"),
   },
 ];
 

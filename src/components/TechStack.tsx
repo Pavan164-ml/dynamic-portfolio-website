@@ -27,7 +27,8 @@ type TechItem = {
   image?: string;
 };
 
-const image = (name: string) => `/images/tech/${name}.svg`;
+const image = (name: string) =>
+  `${import.meta.env.BASE_URL}images/tech/${name}.svg`;
 
 const techGroups: { title: string; items: TechItem[] }[] = [
   {
