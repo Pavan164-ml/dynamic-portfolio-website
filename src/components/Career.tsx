@@ -4,7 +4,9 @@ import "./styles/Career.css";
 type CareerEntry = {
   role: string;
   company: string;
+  level: string;
   date: string;
+  isCurrent?: boolean;
   points: ReactNode[];
 };
 
@@ -12,6 +14,7 @@ const experience: CareerEntry[] = [
   {
     role: "Data Engineer",
     company: "Deloitte USI",
+    level: "Associate Analyst",
     date: "AUG 2022 – AUG 2025",
     points: [
       <>
@@ -40,8 +43,9 @@ const experience: CareerEntry[] = [
     ],
   },
   {
-    role: "Senior Data Engineer",
+    role: "Data Engineer II",
     company: "Deloitte USI",
+    level: "Analyst",
     date: "SEP 2025 – AUG 2026",
     points: [
       <>
@@ -70,9 +74,11 @@ const experience: CareerEntry[] = [
     ],
   },
   {
-    role: "AI Data Engineer",
+    role: "AI Engineer",
     company: "InfoCepts",
-    date: "SEP 2026 – PRESENT",
+    level: "Senior Executive",
+    date: "Current",
+    isCurrent: true,
     points: [
       <>
         Lead and own the team’s <strong>end-to-end delivery</strong> of an{" "}
@@ -115,18 +121,26 @@ const Career = () => {
           <div className="career-timeline">
             <div className="career-dot"></div>
           </div>
-          {experience.map((entry) => (
-            <article className="career-info-box" key={entry.role}>
+          {[...experience].reverse().map((entry) => (
+            <article
+              className="career-info-box"
+              key={`${entry.company}-${entry.level}`}
+            >
               <div className="career-info-in">
                 <div className="career-role">
                   <h4>{entry.role}</h4>
                   <h5>{entry.company}</h5>
                 </div>
-                <h3>{entry.date}</h3>
+                <h3>{entry.level} · {entry.date}</h3>
+                {entry.isCurrent && (
+                  <span className="career-current-badge">Current role</span>
+                )}
               </div>
               <ul className="career-points">
                 {entry.points.map((point, index) => (
-                  <li key={`${entry.role}-${index}`}>{point}</li>
+                  <li key={`${entry.company}-${entry.level}-${index}`}>
+                    {point}
+                  </li>
                 ))}
               </ul>
             </article>
