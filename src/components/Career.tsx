@@ -40,7 +40,7 @@ const experience: CareerEntry[] = [
     ],
   },
   {
-    role: "Senior Data Engineer (AI/GenAI Systems)",
+    role: "Senior Data Engineer",
     company: "Deloitte USI",
     date: "SEP 2025 – AUG 2026",
     points: [
@@ -50,20 +50,22 @@ const experience: CareerEntry[] = [
         <strong>10%</strong>.
       </>,
       <>
-        Designed and operated MetaForge, a Databricks Asset Bundle-deployed
-        metadata platform using Meta-Llama-3.3-70B, OpenAI-compatible serving
-        endpoints, and Pydantic-validated outputs to generate descriptions and
-        PII/PHI/PCI classification tags.
+        Designed and operated <strong>MetaForge</strong>, a Databricks Asset
+        Bundle-deployed metadata platform using Meta-Llama-3.3-70B,
+        OpenAI-compatible serving endpoints, and{" "}
+        <strong>Pydantic-validated outputs</strong> to generate descriptions
+        and <strong>PII/PHI/PCI classification tags</strong>.
       </>,
       <>
-        Grounded metadata with Databricks Vector Search across wiki, Git, and
-        knowledge-transfer transcripts; added schema-enforced controls and
-        SharePoint human review before Unity Catalog updates, orchestrated
-        through the Databricks Jobs API.
+        Grounded metadata with <strong>Databricks Vector Search</strong> across
+        wiki, Git, and knowledge-transfer transcripts; added schema-enforced
+        controls and <strong>SharePoint human review</strong> before Unity
+        Catalog updates, orchestrated through the Databricks Jobs API.
       </>,
       <>
-        Configured and tuned Databricks Genie spaces, table metadata, and
-        business glossaries to improve governed natural-language analytics.
+        Configured and tuned <strong>Databricks Genie</strong> spaces, table
+        metadata, and business glossaries to improve{" "}
+        <strong>governed natural-language analytics</strong>.
       </>,
     ],
   },
@@ -73,26 +75,29 @@ const experience: CareerEntry[] = [
     date: "SEP 2026 – PRESENT",
     points: [
       <>
-        Lead and own the team’s end-to-end delivery of an agentic AI solution,
-        setting technical direction and guiding work from stakeholder discovery
-        and architecture through implementation and production deployment.
+        Lead and own the team’s <strong>end-to-end delivery</strong> of an{" "}
+        <strong>agentic AI solution</strong>, setting technical direction and
+        guiding work from stakeholder discovery and architecture through
+        implementation and production deployment.
       </>,
       <>
-        Enable business stakeholders to ask questions in plain language. The
-        agent deterministically translates each question into a data query,
-        then returns a summarized, context-aware answer with support for
+        Enable business stakeholders to ask questions in{" "}
+        <strong>plain language</strong>. The agent{" "}
+        <strong>deterministically translates</strong> each question into a data
+        query, then returns a summarized, context-aware answer with support for
         follow-up questions.
       </>,
       <>
-        Built and deployed the solution on Databricks across the stakeholder
-        UI, agent backend, and Model Context Protocol (MCP) integrations,
-        combining OpenAI APIs with Databricks Mosaic AI and MLflow.
+        Built and deployed the solution on <strong>Databricks</strong> across
+        the stakeholder UI, agent backend, and{" "}
+        <strong>Model Context Protocol (MCP)</strong> integrations, combining
+        OpenAI APIs with Databricks Mosaic AI and MLflow.
       </>,
       <>
-        Applied an adapter-based architecture to keep the agent and data layers
-        decoupled, controlling the context available to the agent while
-        preserving clear boundaries for data access. Established consistent
-        coding standards and engineering practices across the team.
+        Applied an <strong>adapter-based architecture</strong> to keep the
+        agent and data layers decoupled, controlling the context available to
+        the agent while preserving clear boundaries for data access. Established
+        consistent coding standards and engineering practices across the team.
       </>,
     ],
   },
