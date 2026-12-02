@@ -73,13 +73,26 @@ const experience: CareerEntry[] = [
     date: "SEP 2026 – PRESENT",
     points: [
       <>
-        Own end-to-end agentic AI solution delivery in the Databricks ecosystem,
-        from requirements and solution architecture through implementation and
-        production delivery.
+        Lead and own the team’s end-to-end delivery of an agentic AI solution,
+        setting technical direction and guiding work from stakeholder discovery
+        and architecture through implementation and production deployment.
       </>,
       <>
-        Lead delivery teams applying agentic AI, LLM, and RAG patterns to
-        enterprise data and business workflows.
+        Enable business stakeholders to ask questions in plain language. The
+        agent deterministically translates each question into a data query,
+        then returns a summarized, context-aware answer with support for
+        follow-up questions.
+      </>,
+      <>
+        Built and deployed the solution on Databricks across the stakeholder
+        UI, agent backend, and Model Context Protocol (MCP) integrations,
+        combining OpenAI APIs with Databricks Mosaic AI and MLflow.
+      </>,
+      <>
+        Applied an adapter-based architecture to keep the agent and data layers
+        decoupled, controlling the context available to the agent while
+        preserving clear boundaries for data access. Established consistent
+        coding standards and engineering practices across the team.
       </>,
     ],
   },

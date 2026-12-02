@@ -5,6 +5,7 @@ import Contact from "./Contact";
 import Cursor from "./Cursor";
 import Landing from "./Landing";
 import Navbar from "./Navbar";
+import PortfolioOffer from "./PortfolioOffer";
 import WhatIDo from "./WhatIDo";
 import Work from "./Work";
 import setSplitText, { cleanupSplitText } from "./utils/splitText";
@@ -43,6 +44,7 @@ const MainContainer = () => {
             <Landing />
             <About />
             <WhatIDo />
+            <PortfolioOffer />
             <Career />
             <Work />
             {isDesktopView && (
