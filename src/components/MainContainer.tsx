@@ -44,7 +44,6 @@ const MainContainer = () => {
             <Landing />
             <About />
             <WhatIDo />
-            <PortfolioOffer />
             <Career />
             <Work />
             {isDesktopView && (
@@ -52,6 +51,7 @@ const MainContainer = () => {
                 <TechStack />
               </Suspense>
             )}
+            <PortfolioOffer />
             <Contact />
           </div>
         </div>
