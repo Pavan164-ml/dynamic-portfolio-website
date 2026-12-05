@@ -1,7 +1,7 @@
 import "./styles/PortfolioOffer.css";
 
 const inquiryMessage =
-  "Hi Pavan, I’m interested in getting a portfolio website built. Can we chat about my idea and budget?";
+  "Hi Pavan! I came across your portfolio website and I'm interested in getting one built for myself. Can we discuss my idea?";
 
 const PortfolioOffer = () => {
   const whatsappUrl = `https://wa.me/919035526622?text=${encodeURIComponent(inquiryMessage)}`;

@@ -16,12 +16,16 @@ const Contact = () => {
                 pavanram2000@gmail.com
               </a>
             </p>
-            <h4>Phone</h4>
-            <p>
-              <a href="tel:+919035526622" data-cursor="disable">
-                +91 9035526622
-              </a>
-            </p>
+            <h4>WhatsApp</h4>
+            <a
+              className="contact-whatsapp"
+              href="https://wa.me/919035526622"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-cursor="disable"
+            >
+              Message me <MdArrowOutward />
+            </a>
             <h4>Location</h4>
             <p>
               <span style={{ color: "#adacac" }}>Bengaluru, India</span>
