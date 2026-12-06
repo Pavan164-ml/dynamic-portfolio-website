@@ -1,43 +1,98 @@
-import { useState } from "react";
-import { MdArrowOutward } from "react-icons/md";
+import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
+import { MdArrowOutward, MdClose, MdPlayArrow } from "react-icons/md";
 
 interface Props {
   image: string;
   alt?: string;
-  video?: string;
   link?: string;
+  youtubeId?: string;
+  videoTitle?: string;
 }
 
-const WorkImage = (props: Props) => {
-  const [isVideo, setIsVideo] = useState(false);
-  const [video, setVideo] = useState("");
-  const handleMouseEnter = async () => {
-    if (props.video) {
-      setIsVideo(true);
-      const response = await fetch(`src/assets/${props.video}`);
-      const blob = await response.blob();
-      const blobUrl = URL.createObjectURL(blob);
-      setVideo(blobUrl);
-    }
-  };
+const WorkImage = ({ image, alt, link, youtubeId, videoTitle }: Props) => {
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [open]);
+
+  if (youtubeId) {
+    return (
+      <div className="work-image">
+        <button
+          type="button"
+          className="work-image-in work-video-trigger"
+          onClick={() => setOpen(true)}
+          aria-label={`Play video: ${videoTitle ?? alt ?? "project walkthrough"}`}
+          data-cursor="disable"
+        >
+          <img src={image} alt={alt} />
+          <span className="work-play">
+            <MdPlayArrow />
+          </span>
+          <span className="work-video-label">Watch walkthrough</span>
+        </button>
+        {open &&
+          createPortal(
+            <div
+              className="work-video-modal"
+              role="dialog"
+              aria-modal="true"
+              aria-label={videoTitle ?? alt}
+              onClick={() => setOpen(false)}
+              data-lenis-prevent
+            >
+              <div
+                className="work-video-frame"
+                onClick={(e) => e.stopPropagation()}
+              >
+                <button
+                  type="button"
+                  className="work-video-close"
+                  onClick={() => setOpen(false)}
+                  aria-label="Close video"
+                  autoFocus
+                >
+                  <MdClose />
+                </button>
+                <iframe
+                  src={`https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1&rel=0&modestbranding=1`}
+                  title={videoTitle ?? alt ?? "Project video"}
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                />
+              </div>
+            </div>,
+            document.body
+          )}
+      </div>
+    );
+  }
 
   return (
     <div className="work-image">
       <a
         className="work-image-in"
-        href={props.link}
-        onMouseEnter={handleMouseEnter}
-        onMouseLeave={() => setIsVideo(false)}
+        href={link}
         target="_blank"
-        data-cursor={"disable"}
+        rel="noopener noreferrer"
+        data-cursor="disable"
       >
-        {props.link && (
+        {link && (
           <div className="work-link">
             <MdArrowOutward />
           </div>
         )}
-        <img src={props.image} alt={props.alt} />
-        {isVideo && <video src={video} autoPlay muted playsInline loop></video>}
+        <img src={image} alt={alt} />
       </a>
     </div>
   );

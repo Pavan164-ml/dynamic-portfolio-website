@@ -14,6 +14,10 @@ type Project = {
   highlights: ReactNode[];
   skills: string[];
   image: string;
+  /** YouTube video id for a high-level walkthrough (optional). */
+  youtubeId?: string;
+  /** Public repo link — personal projects only (optional). */
+  github?: string;
 };
 
 const projectImage = (filename: string) =>
@@ -106,6 +110,7 @@ const projects: Project[] = [
       "Docker",
     ],
     image: projectImage("lakemind.svg"),
+    youtubeId: "3KFPUpVdedc",
   },
   {
     title: "Metaforge",
@@ -145,6 +150,7 @@ const projects: Project[] = [
     ],
     skills: ["AWS Lambda", "API Gateway", "Amazon S3", "Python", "Gemini API", "RAG"],
     image: projectImage("serverless-ai.svg"),
+    youtubeId: "59LytDsZP8s",
   },
 ];
 
@@ -219,6 +225,9 @@ const Work = () => {
               <WorkImage
                 image={project.image}
                 alt={`${project.title} project preview`}
+                link={project.github}
+                youtubeId={project.youtubeId}
+                videoTitle={`${project.title} walkthrough`}
               />
             </article>
           ))}

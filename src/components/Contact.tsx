@@ -73,13 +73,7 @@ const Contact = () => {
           <div className="contact-box">
             <h2>
               Original work by{" "}
-              <a
-                href="https://github.com/MoncyDev"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Moncy Yohannan
-              </a>
+              <span>Moncy Yohannan</span>
               <br /> Customized by <span>Pavan Kumar</span>
             </h2>
             <h5>
