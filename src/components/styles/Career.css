@@ -279,3 +279,41 @@
     justify-content: left;
   }
 }
+
+.career-related {
+  grid-column: 3;
+  grid-row: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  margin-top: 16px;
+  padding-left: 20px;
+}
+.career-related-label {
+  color: #c9c1d0;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.career-related-chip {
+  padding: 5px 14px;
+  border: 1px solid rgba(194, 164, 255, 0.45);
+  border-radius: 999px;
+  background-color: rgba(194, 164, 255, 0.08);
+  color: var(--accentColor);
+  font-size: 13px;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+.career-related-chip:hover {
+  background-color: rgba(194, 164, 255, 0.18);
+  border-color: rgba(194, 164, 255, 0.8);
+}
+@media only screen and (max-width: 1025px) {
+  .career-related {
+    width: 100%;
+    padding-left: 10%;
+    box-sizing: border-box;
+  }
+}

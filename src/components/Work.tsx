@@ -1,5 +1,6 @@
 import "./styles/Work.css";
 import WorkImage from "./WorkImage";
+import { workCardId } from "./workCardId";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
@@ -25,33 +26,25 @@ type Project = {
 const projectImage = (filename: string) =>
   `${import.meta.env.BASE_URL}images/projects/${filename}`;
 
-const projects: Project[] = [
-  {
-    title: "Genie Analytics",
-    category: "Applied AI",
-    description: "Governed self-service analytics on curated lakehouse data.",
-    highlights: [
-      <>Configured and fine-tuned Databricks Genie spaces for natural-language analytics.</>,
-      <>Curated table metadata and business glossaries to improve query accuracy.</>,
-    ],
-    skills: ["Databricks Genie", "Databricks SQL", "Unity Catalog", "Semantic curation"],
-    image: projectImage("genie-analytics.svg"),
-  },
+const clientProjects: Project[] = [
   {
     title: "Lakehouse Migration",
     category: "Data Engineering",
     description:
-      "Modernized legacy Hadoop into a cross-cloud AWS and Azure Databricks Lakehouse.",
+      "Moved a legacy on-prem Hadoop platform to a cross-cloud AWS and Azure Databricks Lakehouse, with zero downtime.",
     highlights: [
-      <>Standardized data on Delta Lake and the Medallion Architecture.</>,
       <>
-        Built PySpark and Spark SQL pipelines processing <strong>tens of TB per day</strong>,
-        supporting campaigns reaching <strong>500K+ weekly users across 100+ countries</strong>.
+        Rebuilt pipelines on Delta Lake and the Medallion Architecture, validating
+        end to end while both systems ran in parallel.
       </>,
       <>
-        Used Apache Airflow as a core orchestrator alongside Databricks Jobs and
-        Workflows; automated DAG-health reporting to save{" "}
-        <strong>2 hours of manual effort per day</strong>.
+        PySpark and Spark SQL on EMR and Databricks, processing{" "}
+        <strong>tens of TB per day</strong> for campaigns reaching{" "}
+        <strong>500K+ weekly users across 100+ countries</strong>.
+      </>,
+      <>
+        Orchestrated with Managed Airflow and Databricks Jobs; automated DAG-health
+        monitoring saved <strong>2 hours of manual effort per day</strong>.
       </>,
     ],
     skills: [
@@ -62,34 +55,94 @@ const projects: Project[] = [
       "Delta Lake",
       "Apache Airflow",
       "Databricks Jobs",
-      "Databricks Workflows",
       "AWS Athena",
     ],
-    image: projectImage("lakehouse-migration.svg"),
+    image: projectImage("lakehouse-migration.webp"),
   },
   {
     title: "Anomaly Detection",
     category: "Data Observability",
     description:
-      "Azure Databricks Lakehouse Monitoring with custom trend analysis and reporting.",
+      "With the data in the cloud, the next step was making sure it could be trusted every day.",
     highlights: [
       <>
-        Monitored <strong>8 production tables</strong> with Azure Databricks Lakehouse
-        Monitoring and Unity Catalog.
+        Monitored <strong>8 production gold tables</strong> with Azure Databricks
+        Lakehouse Monitoring and Unity Catalog.
       </>,
-      <>Configured historical baselines to detect metric drift before downstream use.</>,
-      <>Wrote custom scripts to analyze trends and generate monitoring reports.</>,
+      <>
+        Compared each day with the same weekday last week, using season-aware
+        baselines so holiday dips didn't raise false alarms.
+      </>,
+      <>
+        Sent warning and critical alerts by email and Slack, catching issues before
+        Monday business reports.
+      </>,
     ],
     skills: [
       "Azure Databricks",
       "Lakehouse Monitoring",
       "Unity Catalog",
       "Historical baselines",
-      "Trend analysis",
-      "Custom reporting scripts",
+      "Seasonality",
+      "Email + Slack alerts",
     ],
-    image: projectImage("lakehouse-monitoring.svg"),
+    image: projectImage("lakehouse-monitoring.webp"),
   },
+  {
+    title: "Metaforge",
+    category: "Metadata Automation",
+    description:
+      "Trusted tables still lacked meaning, so this gave them business-aware descriptions and sensitivity tags.",
+    highlights: [
+      <>
+        Used Meta-Llama-3.3-70B with Pydantic-validated outputs to generate table and
+        column descriptions plus PII/PHI/PCI tags.
+      </>,
+      <>
+        Grounded with Databricks Vector Search across code, wikis, KT transcripts and
+        business glossaries.
+      </>,
+      <>
+        Human review before every Unity Catalog update; enriched{" "}
+        <strong>10+ production tables</strong> that now power Genie.
+      </>,
+    ],
+    skills: [
+      "Meta-Llama-3.3-70B",
+      "Databricks Vector Search",
+      "Unity Catalog",
+      "Pydantic",
+      "Asset Bundles",
+      "Databricks Jobs API",
+      "Human-in-the-loop review",
+    ],
+    image: projectImage("metaforge.webp"),
+  },
+  {
+    title: "Genie Analytics",
+    category: "Applied AI",
+    description:
+      "Built on Metaforge's metadata so business users can ask questions in plain English.",
+    highlights: [
+      <>Configured Databricks Genie spaces on curated gold and dimension tables.</>,
+      <>
+        Tuned with instructions, business synonyms and join definitions, reaching{" "}
+        <strong>95%+ accuracy</strong> on business questions.
+      </>,
+      <>Reach and revenue answers by country, product and OS, in seconds.</>,
+    ],
+    skills: [
+      "Databricks Genie",
+      "Databricks SQL",
+      "Unity Catalog",
+      "Metaforge metadata",
+      "Semantic curation",
+    ],
+    image: projectImage("genie-analytics.webp"),
+  },
+];
+
+const personalProjects: Project[] = [
   {
     title: "Lakemind",
     category: "AI Platform",
@@ -116,33 +169,6 @@ const projects: Project[] = [
     github: "https://github.com/Pavan164-ml/LakeMind-AI-Powered-Lakehouse-Platform-",
   },
   {
-    title: "Metaforge",
-    category: "Metadata Automation",
-    description:
-      "LLM-assisted metadata enrichment and sensitive-data classification for Unity Catalog.",
-    highlights: [
-      <>
-        Used Meta-Llama-3.3-70B and Pydantic-validated outputs to generate table and
-        column descriptions plus PII/PHI/PCI tags.
-      </>,
-      <>
-        Grounded outputs with Databricks Vector Search and added human review before
-        catalog updates.
-      </>,
-      <>Packaged with Databricks Asset Bundles and orchestrated through the Databricks Jobs API.</>,
-    ],
-    skills: [
-      "Meta-Llama-3.3-70B",
-      "Databricks Vector Search",
-      "Unity Catalog",
-      "Pydantic",
-      "Asset Bundles",
-      "Databricks Jobs API",
-      "Human-in-the-loop review",
-    ],
-    image: projectImage("metaforge.svg"),
-  },
-  {
     title: "Serverless AI",
     category: "Cloud & AI",
     description:
@@ -155,6 +181,19 @@ const projects: Project[] = [
     image: projectImage("serverless-ai.svg"),
     youtubeId: "59LytDsZP8s",
     github: "https://github.com/Pavan164-ml/google-flash-chatbo",
+  },
+];
+
+const groups = [
+  {
+    label: "Client initiatives · Deloitte",
+    note: "One connected journey: migrate, monitor, enrich, then ask.",
+    projects: clientProjects,
+  },
+  {
+    label: "Personal projects",
+    note: "Built on my own time, with code and walkthrough videos.",
+    projects: personalProjects,
   },
 ];
 
@@ -193,60 +232,72 @@ const Work = () => {
         <h2>
           My <span>Work</span>
         </h2>
-        <div className="work-flex">
-          {projects.map((project, index) => (
-            <article className="work-box" key={project.title}>
-              <div className="work-info">
-                <div className="work-title">
-                  <span className="work-number">0{index + 1}</span>
-                  <div>
-                    <h3>{project.title}</h3>
-                    <p className="work-category">{project.category}</p>
-                  </div>
-                </div>
-                <p className="work-description">{project.description}</p>
-                <ul className="work-highlights">
-                  {project.highlights.map((highlight, highlightIndex) => (
-                    <li key={`${project.title}-highlight-${highlightIndex}`}>
-                      {highlight}
-                    </li>
-                  ))}
-                </ul>
-                <div
-                  className="work-skills"
-                  aria-label={`Skills used for ${project.title}`}
+        {groups.map((group) => (
+          <section className="work-group" key={group.label} aria-label={group.label}>
+            <div className="work-group-head">
+              <p className="work-group-label">{group.label}</p>
+              <p className="work-group-note">{group.note}</p>
+            </div>
+            <div className="work-flex">
+              {group.projects.map((project, index) => (
+                <article
+                  className="work-box"
+                  key={project.title}
+                  id={workCardId(project.title)}
                 >
-                  <span className="work-skills-label">Skills</span>
-                  <div className="work-skill-list">
-                    {project.skills.map((skill) => (
-                      <span className="work-skill" key={skill}>
-                        {skill}
-                      </span>
-                    ))}
+                  <div className="work-info">
+                    <div className="work-title">
+                      <span className="work-number">0{index + 1}</span>
+                      <div>
+                        <h3>{project.title}</h3>
+                        <p className="work-category">{project.category}</p>
+                      </div>
+                    </div>
+                    <p className="work-description">{project.description}</p>
+                    <ul className="work-highlights">
+                      {project.highlights.map((highlight, highlightIndex) => (
+                        <li key={`${project.title}-highlight-${highlightIndex}`}>
+                          {highlight}
+                        </li>
+                      ))}
+                    </ul>
+                    <div
+                      className="work-skills"
+                      aria-label={`Skills used for ${project.title}`}
+                    >
+                      <span className="work-skills-label">Skills</span>
+                      <div className="work-skill-list">
+                        {project.skills.map((skill) => (
+                          <span className="work-skill" key={skill}>
+                            {skill}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                    {project.github && (
+                      <a
+                        className="work-code-link"
+                        href={project.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        data-cursor="disable"
+                      >
+                        <FaGithub /> View code <MdArrowOutward />
+                      </a>
+                    )}
                   </div>
-                </div>
-                {project.github && (
-                  <a
-                    className="work-code-link"
-                    href={project.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    data-cursor="disable"
-                  >
-                    <FaGithub /> View code <MdArrowOutward />
-                  </a>
-                )}
-              </div>
-              <WorkImage
-                image={project.image}
-                alt={`${project.title} project preview`}
-                link={project.github}
-                youtubeId={project.youtubeId}
-                videoTitle={`${project.title} walkthrough`}
-              />
-            </article>
-          ))}
-        </div>
+                  <WorkImage
+                    image={project.image}
+                    alt={`${project.title} project preview`}
+                    link={project.github}
+                    youtubeId={project.youtubeId}
+                    videoTitle={`${project.title} walkthrough`}
+                  />
+                </article>
+              ))}
+            </div>
+          </section>
+        ))}
       </div>
     </div>
   );

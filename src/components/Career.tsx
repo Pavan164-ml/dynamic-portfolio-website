@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import "./styles/Career.css";
+import { workCardId } from "./workCardId";
 
 type CareerEntry = {
   role: string;
@@ -8,6 +9,8 @@ type CareerEntry = {
   date: string;
   isCurrent?: boolean;
   points: ReactNode[];
+  /** Titles of matching cards in My Work. */
+  related?: string[];
 };
 
 const experience: CareerEntry[] = [
@@ -18,29 +21,19 @@ const experience: CareerEntry[] = [
     date: "AUG 2022 – AUG 2025",
     points: [
       <>
-        Led the migration from on-premises Hadoop to an AWS and Azure Databricks
-        Lakehouse, standardizing on Delta Lake and the Medallion Architecture.
+        Started in support, monitoring jobs on a legacy Hadoop platform, then moved
+        into development.
       </>,
       <>
-        Built distributed PySpark and Spark SQL pipelines on AWS EMR and
-        Databricks, processing <strong>tens of TB per day</strong> for campaigns
-        reaching <strong>500K+ weekly users across 100+ countries</strong> and
-        supporting initiatives worth <strong>$200M+ annually</strong>.
+        Joined a 7-person migration team, owning machine telemetry ingestion and a
+        major part of the customer CRM revenue module.
       </>,
       <>
-        Implemented Azure Databricks Lakehouse Monitoring for{" "}
-        <strong>8 production tables</strong>, using historical baselines and
-        anomaly detection to surface metric drift; wrote custom scripts for
-        trend analysis and reporting.
-      </>,
-      <>
-        Used Apache Airflow as a core orchestration tool alongside Databricks
-        Jobs and Workflows. Automated Airflow DAG health reporting every three
-        hours, saving{" "}
-        <strong>2 hours of manual effort per day</strong>, and ran large-scale
-        analytics with AWS Athena.
+        Took ownership of data quality, building monitoring and alerting for
+        production tables.
       </>,
     ],
+    related: ["Lakehouse Migration", "Anomaly Detection"],
   },
   {
     role: "Data Engineer II",
@@ -48,30 +41,17 @@ const experience: CareerEntry[] = [
     level: "Analyst",
     date: "SEP 2025 – AUG 2026",
     points: [
+      <>Moved into AI and GenAI work on the same client platform.</>,
       <>
-        Partnered with business stakeholders to extend curated fact tables with
-        new targeting attributes, improving quarterly audience targeting by{" "}
-        <strong>10%</strong>.
+        Partnered with stakeholders to add targeting attributes to fact tables,
+        improving quarterly audience targeting by <strong>10%</strong>.
       </>,
       <>
-        Designed and operated <strong>MetaForge</strong>, a Databricks Asset
-        Bundle-deployed metadata platform using Meta-Llama-3.3-70B,
-        OpenAI-compatible serving endpoints, and{" "}
-        <strong>Pydantic-validated outputs</strong> to generate descriptions
-        and <strong>PII/PHI/PCI classification tags</strong>.
-      </>,
-      <>
-        Grounded metadata with <strong>Databricks Vector Search</strong> across
-        wiki, Git, and knowledge-transfer transcripts; added schema-enforced
-        controls and <strong>SharePoint human review</strong> before Unity
-        Catalog updates, orchestrated through the Databricks Jobs API.
-      </>,
-      <>
-        Configured and tuned <strong>Databricks Genie</strong> spaces, table
-        metadata, and business glossaries to improve{" "}
-        <strong>governed natural-language analytics</strong>.
+        Designed and ran the client's LLM metadata platform, then used it to power
+        self-service analytics.
       </>,
     ],
+    related: ["Metaforge", "Genie Analytics"],
   },
   {
     role: "AI Engineer",
@@ -121,7 +101,7 @@ const Career = () => {
           <div className="career-timeline">
             <div className="career-dot"></div>
           </div>
-          {[...experience].reverse().map((entry) => (
+          {experience.map((entry) => (
             <article
               className="career-info-box"
               key={`${entry.company}-${entry.level}`}
@@ -143,6 +123,27 @@ const Career = () => {
                   </li>
                 ))}
               </ul>
+              {entry.related && (
+                <div className="career-related">
+                  <span className="career-related-label">Related work</span>
+                  {entry.related.map((title) => (
+                    <a
+                      key={title}
+                      className="career-related-chip"
+                      href={`#${workCardId(title)}`}
+                      data-cursor="disable"
+                      onClick={(event) => {
+                        event.preventDefault();
+                        document
+                          .getElementById(workCardId(title))
+                          ?.scrollIntoView({ behavior: "smooth", block: "center" });
+                      }}
+                    >
+                      {title} ↓
+                    </a>
+                  ))}
+                </div>
+              )}
             </article>
           ))}
         </div>

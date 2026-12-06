@@ -37,7 +37,7 @@ const About = () => {
         </p>
         <p className="para about-copy">
           Data engineer by foundation, I build reliable pipelines, trusted
-          datasets, and cloud-scale data products. At Infocepts, I extend that
+          datasets, and cloud-scale data products. At InfoCepts, I extend that
           foundation into end-to-end agentic and GenAI solutions, leading work
           from requirements through production delivery across the Databricks
           ecosystem.

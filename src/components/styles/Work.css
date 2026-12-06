@@ -337,3 +337,26 @@
     transition: none;
   }
 }
+.work-group + .work-group {
+  margin-top: 60px;
+}
+.work-group-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 20px;
+  margin-bottom: 12px;
+}
+.work-group-label {
+  margin: 0;
+  color: var(--accentColor);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.work-group-note {
+  margin: 0;
+  color: #c9c1d0;
+  font-size: 15px;
+}
