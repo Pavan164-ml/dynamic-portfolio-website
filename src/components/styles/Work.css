@@ -170,6 +170,24 @@
   background-color: #000;
   object-fit: cover;
 }
+.work-code-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  margin-top: 20px;
+  padding: 8px 16px;
+  border: 1px solid rgba(194, 164, 255, 0.35);
+  border-radius: 999px;
+  color: inherit;
+  font-size: 15px;
+  text-decoration: none;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+.work-code-link:hover {
+  background-color: rgba(194, 164, 255, 0.12);
+  border-color: rgba(194, 164, 255, 0.7);
+}
 .work-video-trigger {
   padding: 0;
   font: inherit;

@@ -17,11 +17,13 @@ const WorkImage = ({ image, alt, link, youtubeId, videoTitle }: Props) => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
     window.addEventListener("keydown", onKey);
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    // Save/restore overflowY specifically: initialFX enables page scroll via
+    // body.style.overflowY, which the `overflow` shorthand would wipe out.
+    const prevOverflowY = document.body.style.overflowY;
+    document.body.style.overflowY = "hidden";
     return () => {
       window.removeEventListener("keydown", onKey);
-      document.body.style.overflow = prevOverflow;
+      document.body.style.overflowY = prevOverflowY;
     };
   }, [open]);
 

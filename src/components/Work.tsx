@@ -4,6 +4,8 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import type { ReactNode } from "react";
+import { FaGithub } from "react-icons/fa";
+import { MdArrowOutward } from "react-icons/md";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -111,6 +113,7 @@ const projects: Project[] = [
     ],
     image: projectImage("lakemind.svg"),
     youtubeId: "3KFPUpVdedc",
+    github: "https://github.com/Pavan164-ml/LakeMind-AI-Powered-Lakehouse-Platform-",
   },
   {
     title: "Metaforge",
@@ -151,6 +154,7 @@ const projects: Project[] = [
     skills: ["AWS Lambda", "API Gateway", "Amazon S3", "Python", "Gemini API", "RAG"],
     image: projectImage("serverless-ai.svg"),
     youtubeId: "59LytDsZP8s",
+    github: "https://github.com/Pavan164-ml/google-flash-chatbo",
   },
 ];
 
@@ -221,6 +225,17 @@ const Work = () => {
                     ))}
                   </div>
                 </div>
+                {project.github && (
+                  <a
+                    className="work-code-link"
+                    href={project.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-cursor="disable"
+                  >
+                    <FaGithub /> View code <MdArrowOutward />
+                  </a>
+                )}
               </div>
               <WorkImage
                 image={project.image}
