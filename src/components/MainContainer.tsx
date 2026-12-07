@@ -8,6 +8,7 @@ import Navbar from "./Navbar";
 import PortfolioOffer from "./PortfolioOffer";
 import WhatIDo from "./WhatIDo";
 import Work from "./Work";
+import Highlights from "./Highlights";
 import setSplitText, { cleanupSplitText } from "./utils/splitText";
 import { cleanupGsapScroll, setAllTimeline } from "./utils/GsapScroll";
 
@@ -46,6 +47,7 @@ const MainContainer = () => {
             <WhatIDo />
             <Career />
             <Work />
+            <Highlights />
             {isDesktopView && (
               <Suspense fallback={<div>Loading....</div>}>
                 <TechStack />

@@ -20,6 +20,7 @@ const credentials: Credential[] = [
     name: "AWS Developer – Associate",
     url: "https://cp.certmetrics.com/amazon/en/public/verify/credential/JJTEZQGDYN11Q45T",
   },
+  { name: "Microsoft Certified: Azure Data Engineer Associate" },
   { name: "Claude Certified Developer" },
   {
     name: "2x Outstanding & 3x Applause Awards (Deloitte)",

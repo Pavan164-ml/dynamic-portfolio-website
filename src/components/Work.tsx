@@ -1,5 +1,7 @@
 import "./styles/Work.css";
 import WorkImage from "./WorkImage";
+import ArchitectureDiagram from "./ArchitectureDiagram";
+import { architectures } from "./architectures";
 import { workCardId } from "./workCardId";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -274,17 +276,25 @@ const Work = () => {
                         ))}
                       </div>
                     </div>
-                    {project.github && (
-                      <a
-                        className="work-code-link"
-                        href={project.github}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        data-cursor="disable"
-                      >
-                        <FaGithub /> View code <MdArrowOutward />
-                      </a>
-                    )}
+                    <div className="work-actions">
+                      {architectures[project.title] && (
+                        <ArchitectureDiagram
+                          title={project.title}
+                          stages={architectures[project.title]}
+                        />
+                      )}
+                      {project.github && (
+                        <a
+                          className="work-code-link"
+                          href={project.github}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          data-cursor="disable"
+                        >
+                          <FaGithub /> View code <MdArrowOutward />
+                        </a>
+                      )}
+                    </div>
                   </div>
                   <WorkImage
                     image={project.image}
