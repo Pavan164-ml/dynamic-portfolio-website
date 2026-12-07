@@ -276,33 +276,33 @@ const Work = () => {
                         ))}
                       </div>
                     </div>
-                    <div className="work-actions">
-                      {architectures[project.title] && (
-                        <ArchitectureDiagram
-                          title={project.title}
-                          stages={architectures[project.title]}
-                        />
-                      )}
-                      {project.github && (
-                        <a
-                          className="work-code-link"
-                          href={project.github}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          data-cursor="disable"
-                        >
-                          <FaGithub /> View code <MdArrowOutward />
-                        </a>
-                      )}
-                    </div>
+                    {project.github && (
+                      <a
+                        className="work-code-link"
+                        href={project.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        data-cursor="disable"
+                      >
+                        <FaGithub /> View code <MdArrowOutward />
+                      </a>
+                    )}
                   </div>
-                  <WorkImage
-                    image={project.image}
-                    alt={`${project.title} project preview`}
-                    link={project.github}
-                    youtubeId={project.youtubeId}
-                    videoTitle={`${project.title} walkthrough`}
-                  />
+                  <div className="work-media">
+                    <WorkImage
+                      image={project.image}
+                      alt={`${project.title} project preview`}
+                      link={project.github}
+                      youtubeId={project.youtubeId}
+                      videoTitle={`${project.title} walkthrough`}
+                    />
+                    {architectures[project.title] && (
+                      <ArchitectureDiagram
+                        title={project.title}
+                        stages={architectures[project.title]}
+                      />
+                    )}
+                  </div>
                 </article>
               ))}
             </div>

@@ -1,13 +1,5 @@
-.work-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 20px;
-}
-.work-actions .work-code-link {
-  margin-top: 0;
-}
 .arch-trigger {
+  margin-top: 0;
   background: transparent;
   font-family: inherit;
   cursor: pointer;

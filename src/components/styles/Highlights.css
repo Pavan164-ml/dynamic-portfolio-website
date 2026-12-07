@@ -1,6 +1,7 @@
 .highlights-section {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  align-items: start;
   gap: clamp(32px, 5vw, 72px);
   margin: 0 auto;
   padding: 40px 0 100px;
@@ -18,50 +19,11 @@
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
-.highlights-col h3 {
-  margin: 10px 0 24px;
+.highlights-intro h3 {
+  margin: 10px 0 14px;
   font-size: clamp(24px, 2.6vw, 34px);
   font-weight: 500;
   line-height: 1.2;
-}
-.highlights-awards {
-  display: grid;
-  gap: 14px;
-}
-.award-card {
-  display: flex;
-  align-items: flex-start;
-  gap: 16px;
-  padding: 20px 22px;
-  border: 1px solid rgba(194, 164, 255, 0.22);
-  border-radius: 16px;
-  background: linear-gradient(135deg, rgba(194, 164, 255, 0.1), rgba(194, 164, 255, 0.02));
-}
-.award-icon {
-  flex: 0 0 auto;
-  font-size: 30px;
-  color: #f2c0ff;
-}
-.award-count {
-  margin: 0;
-  font-size: 34px;
-  font-weight: 600;
-  line-height: 1;
-  color: #f0e9fb;
-}
-.award-name {
-  margin: 6px 0 0;
-  font-size: 16px;
-  color: #eae5ec;
-}
-.award-name span {
-  color: #adacac;
-}
-.award-note {
-  margin: 8px 0 0;
-  color: #c9c3cf;
-  font-size: 14px;
-  line-height: 1.55;
 }
 .exploring-list {
   display: grid;
@@ -111,4 +73,11 @@
   .live-dot {
     animation: none;
   }
+}
+.highlights-copy {
+  margin: 0;
+  max-width: 30rem;
+  color: #adacac;
+  font-size: 16px;
+  line-height: 1.7;
 }
