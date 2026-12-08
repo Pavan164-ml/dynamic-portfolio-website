@@ -55,9 +55,9 @@ const Navbar = () => {
   }, []);
   return (
     <>
-      <div className="header">
+      <header className="header">
         <a
-          href="/#"
+          href={import.meta.env.BASE_URL}
           className="navbar-title"
           data-cursor="disable"
           aria-label="Pavan Kumar home"
@@ -71,6 +71,7 @@ const Navbar = () => {
         >
           pavanram2000@gmail.com
         </a>
+        <nav className="header-nav" aria-label="Main navigation">
         <ul>
           <li>
             <a data-href="#about" href="#about">
@@ -88,7 +89,8 @@ const Navbar = () => {
             </a>
           </li>
         </ul>
-      </div>
+        </nav>
+      </header>
 
       <div className="nav-fade"></div>
     </>

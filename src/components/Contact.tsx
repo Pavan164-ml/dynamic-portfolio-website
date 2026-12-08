@@ -5,9 +5,9 @@ import "./styles/Contact.css";
 
 const Contact = () => {
   return (
-    <div className="contact-section section-container" id="contact">
+    <footer className="contact-section section-container" id="contact">
       <div className="contact-container">
-        <h3>Contact</h3>
+        <h2 className="contact-title">Contact</h2>
         <div className="contact-flex">
           <div className="contact-box">
             <h4>Email</h4>
@@ -71,14 +71,14 @@ const Contact = () => {
             </a>
           </div>
           <div className="contact-box">
-            <h2>
+            <p className="contact-credit">
               Original work by{" "}
               <span>Moncy Yohannan</span>
               <br /> Customized by <span>Pavan Kumar</span>
-            </h2>
-            <h5>
-              <MdCopyright /> 2026
-            </h5>
+            </p>
+            <p className="contact-copyright">
+              <MdCopyright aria-hidden="true" /> 2026
+            </p>
           </div>
         </div>
         <div className="contact-footer">
@@ -94,7 +94,7 @@ const Contact = () => {
           </a>
         </div>
       </div>
-    </div>
+    </footer>
   );
 };
 

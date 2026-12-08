@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import portraitImage from "../assets/portfolio image blend.png";
 import { useLoading } from "../context/LoadingProvider";
 import "./styles/Landing.css";
@@ -10,6 +11,16 @@ const Landing = () => {
     console.error("Failed to load the hero portrait.");
     setLoading(100);
   };
+  const portraitRef = useRef<HTMLImageElement>(null);
+
+  // With prerendered HTML the image can finish loading before React
+  // hydrates, so onLoad never fires. Catch that case here.
+  useEffect(() => {
+    const img = portraitRef.current;
+    if (img?.complete) {
+      setLoading(100);
+    }
+  }, [setLoading]);
 
   return (
     <section className="landing-section" id="landingDiv">
@@ -17,7 +28,7 @@ const Landing = () => {
         <div className="landing-copy">
           <p className="landing-eyebrow">Data Engineering · Applied AI</p>
           <h1 className="landing-name">
-            Pavan
+            Pavan{" "}
             <span>Kumar</span>
           </h1>
           <p className="landing-role">
@@ -39,6 +50,7 @@ const Landing = () => {
         <figure className="landing-visual">
           <div className="landing-avatar-frame">
             <img
+              ref={portraitRef}
               className="landing-portrait"
               src={portraitImage}
               alt="Portrait of Pavan Kumar"

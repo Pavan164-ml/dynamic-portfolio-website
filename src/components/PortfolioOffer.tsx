@@ -13,7 +13,7 @@ const PortfolioOffer = () => {
         <span>Open for projects</span>
       </div>
       <h2 id="portfolio-offer-title">
-        Like this website?
+        Like this website?{" "}
         <span>I can build yours too.</span>
       </h2>
       <p className="portfolio-offer-description">

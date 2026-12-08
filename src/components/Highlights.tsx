@@ -29,7 +29,7 @@ const Highlights = () => {
         <p className="highlights-label">
           <span className="live-dot" aria-hidden="true" /> Currently exploring
         </p>
-        <h3>Agentic AI, end to end</h3>
+        <h2>Agentic AI, end to end</h2>
         <p className="highlights-copy">
           I build end-to-end agentic AI solutions, mostly in the Databricks
           ecosystem, and keep learning the stack as it evolves.

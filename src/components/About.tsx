@@ -31,7 +31,7 @@ const About = () => {
   return (
     <section className="about-section" id="about">
       <div className="about-copy-block">
-        <h3 className="title">About Me</h3>
+        <h2 className="title">About Me</h2>
         <p className="about-lead">
           Engineering <span>intelligent data systems</span>, end to end.
         </p>

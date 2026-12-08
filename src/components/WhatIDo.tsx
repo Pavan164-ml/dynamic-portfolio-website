@@ -90,10 +90,10 @@ const WhatIDo = () => {
     };
   }, []);
   return (
-    <div className="whatIDO">
+    <section className="whatIDO" aria-label="What I do">
       <div className="what-box">
         <h2 className="title">
-          W<span className="hat-h2">HAT</span>
+          W<span className="hat-h2">HAT</span>{" "}
           <div>
             I<span className="do-h2"> DO</span>
           </div>
@@ -213,7 +213,7 @@ const WhatIDo = () => {
           </div>
         </div>
       </div>
-    </div>
+    </section>
   );
 };
 

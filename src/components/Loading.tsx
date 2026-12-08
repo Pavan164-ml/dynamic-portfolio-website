@@ -83,7 +83,7 @@ const Loading = ({ percent }: { percent: number }) => {
     <>
       <div className="loading-header">
         <a
-          href="/#"
+          href={import.meta.env.BASE_URL}
           className="loader-title"
           data-cursor="disable"
           aria-label="Pavan Kumar home"

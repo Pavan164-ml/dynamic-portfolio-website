@@ -85,7 +85,7 @@
   gap: 18px;
 }
 
-.career-info h3 {
+.career-info .career-date {
   font-size: clamp(18px, 1.3vw, 20px);
   margin: 0;
   font-weight: 500;
@@ -93,7 +93,7 @@
   white-space: nowrap;
 }
 
-.career-info h4 {
+.career-info .career-role-title {
   font-size: 33px;
   line-height: 30px;
   letter-spacing: 0.8px;
@@ -101,7 +101,7 @@
   margin: 0;
 }
 
-.career-info h5 {
+.career-info .career-company {
   font-weight: 400;
   letter-spacing: 0.7px;
   font-size: 20px;
@@ -193,17 +193,17 @@
     line-height: 50px;
   }
 
-  .career-info h4 {
+  .career-info .career-role-title {
     font-size: 22px;
     line-height: 24px;
     width: 180px;
   }
 
-  .career-info h5 {
+  .career-info .career-company {
     font-size: 17px;
   }
 
-  .career-info h3 {
+  .career-info .career-date {
     font-size: clamp(18px, 1.3vw, 20px);
   }
 
@@ -261,7 +261,7 @@
     gap: 0px;
   }
 
-  .career-info h3 {
+  .career-info .career-date {
     font-size: 20px;
     white-space: normal;
   }

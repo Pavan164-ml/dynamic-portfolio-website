@@ -15,7 +15,7 @@
   max-width: 680px;
 }
 
-.about-copy-block h3 {
+.about-copy-block h2 {
   margin: 0 0 24px;
   color: var(--accentColor);
   font-size: 15px;
@@ -202,7 +202,7 @@
     padding: 76px 0 84px;
   }
 
-  .about-copy-block h3 {
+  .about-copy-block h2 {
     margin-bottom: 18px;
     font-size: 13px;
   }

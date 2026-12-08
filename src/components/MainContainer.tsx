@@ -15,9 +15,9 @@ import { cleanupGsapScroll, setAllTimeline } from "./utils/GsapScroll";
 const TechStack = lazy(() => import("./TechStack"));
 
 const MainContainer = () => {
-  const [isDesktopView, setIsDesktopView] = useState<boolean>(
-    window.innerWidth > 1024
-  );
+  // Start false so the prerendered HTML and first client render match;
+  // the resize handler below sets the real value right after mount.
+  const [isDesktopView, setIsDesktopView] = useState<boolean>(false);
 
   useEffect(() => {
     const resizeHandler = () => {

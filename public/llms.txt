@@ -1,0 +1,68 @@
+# Pavan Kumar
+
+> AI Engineer at InfoCepts (Bengaluru, India) building end-to-end agentic AI solutions on Databricks, after 4 years of data engineering at Deloitte USI. Data engineer by foundation: reliable pipelines, trusted datasets, and cloud-scale data products, now extended into production GenAI and agentic systems.
+
+- Portfolio: https://pavan164-ml.github.io/dynamic-portfolio-website/
+- Resume (PDF): https://pavan164-ml.github.io/dynamic-portfolio-website/Pavan_Kumar_Resume.pdf
+- LinkedIn: https://www.linkedin.com/in/pavan-kumar-206088189/
+- GitHub: https://github.com/Pavan164-ml
+- Contact: see the Contact section of the portfolio
+- Location: Bengaluru, India
+
+## Current role
+
+**AI Engineer, InfoCepts (Senior Executive), current**
+
+- Leads and owns the team's end-to-end delivery of an agentic AI solution, from stakeholder discovery and architecture through implementation and production deployment.
+- Business stakeholders ask questions in plain language; the agent deterministically translates each question into a data query, then returns a summarized, context-aware answer with follow-up support.
+- Built and deployed on Databricks across the stakeholder UI, agent backend, and Model Context Protocol (MCP) integrations, combining OpenAI APIs with Databricks Mosaic AI and MLflow.
+- Applied an adapter-based architecture to keep agent and data layers decoupled, controlling the context available to the agent while preserving clear data-access boundaries. Established coding standards across the team.
+
+## Experience
+
+**Data Engineer II, Deloitte USI (Analyst), Sep 2025 – Aug 2026**
+
+- Moved into AI and GenAI work on the same client platform.
+- Partnered with stakeholders to add targeting attributes to fact tables, improving quarterly audience targeting by 10%.
+- Designed and ran the client's LLM metadata platform (Metaforge), then used it to power self-service analytics with Databricks Genie.
+
+**Data Engineer, Deloitte USI (Associate Analyst), Aug 2022 – Aug 2025**
+
+- Started in support, monitoring jobs on a legacy Hadoop platform, then moved into development.
+- Joined a 7-person migration team, owning machine telemetry ingestion and a major part of the customer CRM revenue module.
+- Took ownership of data quality, building monitoring and alerting for production tables.
+
+## Client projects (Deloitte)
+
+One connected journey: migrate, monitor, enrich, then ask. Client names and data are not disclosed.
+
+- **Lakehouse Migration** (Data Engineering): Moved a legacy on-prem Hadoop platform to a cross-cloud AWS and Azure Databricks Lakehouse with zero downtime. Delta Lake and Medallion Architecture; PySpark and Spark SQL on EMR and Databricks processing tens of TB per day for campaigns reaching 500K+ weekly users across 100+ countries; orchestrated with Managed Airflow and Databricks Jobs; automated DAG-health monitoring saved 2 hours of manual effort per day.
+- **Anomaly Detection** (Data Observability): Monitored 8 production gold tables with Azure Databricks Lakehouse Monitoring and Unity Catalog, comparing each day with the same weekday last week using season-aware baselines; warning and critical alerts by email and Slack before Monday business reports.
+- **Metaforge** (Metadata Automation): Meta-Llama-3.3-70B with Pydantic-validated outputs generating table and column descriptions plus PII/PHI/PCI tags, grounded with Databricks Vector Search across code, wikis, KT transcripts and business glossaries. Human review before every Unity Catalog update; enriched 10+ production tables. Deployed with Asset Bundles and the Databricks Jobs API.
+- **Genie Analytics** (Applied AI): Databricks Genie spaces on curated gold and dimension tables, tuned with instructions, business synonyms and join definitions to reach 95%+ accuracy on business questions about reach and revenue by country, product and OS.
+
+## Personal projects
+
+- **Lakemind** (AI Platform): A fully local lakehouse platform combining structured analytics with RAG. Dockerized Airflow and PySpark Medallion pipelines writing Parquet; DuckDB SQL analytics; ChromaDB vector search; a semantic layer that routes questions to pre-approved SQL so the LLM never invents joins or metrics; Ollama-powered RAG service on FastAPI. Code: https://github.com/Pavan164-ml/LakeMind-AI-Powered-Lakehouse-Platform- · Video: https://www.youtube.com/watch?v=3KFPUpVdedc
+- **Serverless AI Chatbot** (Cloud & AI): Serverless conversational AI on AWS (S3 static frontend, API Gateway, Python on Lambda) calling Google Gemini, designed to extend with RAG. Code: https://github.com/Pavan164-ml/google-flash-chatbo · Video: https://www.youtube.com/watch?v=59LytDsZP8s
+
+## Skills
+
+- Data engineering: Python, PySpark, Apache Spark / Spark SQL, Databricks, Delta Lake, Databricks Jobs, Apache Airflow, dbt / MetricFlow, AWS EMR / S3 / Athena, Unity Catalog, GitHub Actions
+- AI engineering: Agentic AI and architecture, Model Context Protocol (MCP), LangGraph, LangChain, RAG pipelines, Vector Search, Databricks Genie, Mosaic AI, Databricks Apps, OpenAI models, Claude models, Google Gemini API, Ollama, MLflow, FastAPI, Pydantic
+
+## Currently exploring
+
+End-to-end agentic AI, mostly in the Databricks ecosystem: agents on Databricks (Mosaic AI), Model Context Protocol (MCP), agent evaluation and tracing with MLflow, and governed context for agents (Unity Catalog, Vector Search, Genie).
+
+## Certifications and recognition
+
+- Databricks Certified Data Engineer Associate
+- AWS Certified Machine Learning – Specialty
+- AWS Certified Developer – Associate
+- Claude Certified Developer – Foundations (Anthropic)
+- 2 Outstanding Awards and 3 Applause Awards at Deloitte USI
+
+## Education
+
+- B.Sc. Computer Science, Christ University, Bangalore (2019 – 2022)

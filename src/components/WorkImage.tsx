@@ -80,6 +80,16 @@ const WorkImage = ({ image, alt, link, youtubeId, videoTitle }: Props) => {
     );
   }
 
+  if (!link) {
+    return (
+      <div className="work-image">
+        <div className="work-image-in">
+          <img src={image} alt={alt} />
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="work-image">
       <a

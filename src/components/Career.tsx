@@ -91,7 +91,7 @@ const experience: CareerEntry[] = [
 
 const Career = () => {
   return (
-    <div className="career-section section-container">
+    <section className="career-section section-container" aria-label="Career and experience">
       <div className="career-container">
         <h2>
           My career <span>&</span>
@@ -108,10 +108,10 @@ const Career = () => {
             >
               <div className="career-info-in">
                 <div className="career-role">
-                  <h4>{entry.role}</h4>
-                  <h5>{entry.company}</h5>
+                  <h3 className="career-role-title">{entry.role}</h3>
+                  <p className="career-company">{entry.company}</p>
                 </div>
-                <h3>{entry.level} · {entry.date}</h3>
+                <p className="career-date">{entry.level} · {entry.date}</p>
                 {entry.isCurrent && (
                   <span className="career-current-badge">Current role</span>
                 )}
@@ -148,7 +148,7 @@ const Career = () => {
           ))}
         </div>
       </div>
-    </div>
+    </section>
   );
 };
 
